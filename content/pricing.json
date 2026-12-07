@@ -8,41 +8,13 @@
       "label": "Convert one image free",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Choose Batch monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "batch"
-    },
-    {
-      "label": "Choose Batch annually",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "batch-year"
-    },
-    {
-      "label": "Choose Batch Plus monthly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "batch-plus"
-    },
-    {
-      "label": "Choose Batch Plus annually",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "batch-plus-year"
     }
   ],
   "sections": [
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Choose the billing period that fits your workload.",
+      "body": "One image is free. Batch plans are coming soon.",
       "items": [
         {
           "title": "Free",
@@ -104,7 +76,7 @@
     },
     {
       "id": "trust",
-      "title": "Hosted checkout",
+      "title": "File privacy",
       "body": "[Screenshots stay on your device](/privacy/)."
     }
   ],

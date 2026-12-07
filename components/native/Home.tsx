@@ -1,0 +1,2 @@
+import Converter from "./Converter";
+import type {NativeRouteProps} from "./registry";import {Layout,Section} from "./Layout";export default function Home({content:c}:NativeRouteProps){return <Layout c={c}><Converter/>{c.sections.map(s=><Section key={s.id} s={s}/> )}</Layout>}

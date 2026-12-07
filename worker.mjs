@@ -114,6 +114,28 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
+    const path = new URL(request.url).pathname;
+    if (path.startsWith('/api/')) {
+      const json = (data,status=200) => Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+      if(path==='/api/auth/config') return json({auth_methods:['google'],connected:false});
+      if(path==='/api/auth/me') return json({user:null});
+      if(path==='/api/auth/logout' && request.method==='POST') return json({ok:true});
+      if(path.startsWith('/api/auth/google/')) return json({error:'google_not_connected'},503);
+      if(path.startsWith('/api/batch/')) return json({error:'authentication_required'},401);
+      if(path==='/api/pay/status') return json({keysBound:false,mode:env.SHIPSITE_ENVIRONMENT==='production'?'live':'test'});
+      if(path==='/api/_site/contact') {
+        if(request.method!=='POST') return json({error:'method_not_allowed'},405);
+        if(!request.headers.get('Content-Type')?.startsWith('application/json')) return json({error:'unsupported_media_type'},415);
+        const raw=await request.text(); if(raw.length>20000) return json({error:'body_too_large'},413);
+        let b; try{b=JSON.parse(raw)}catch{return json({error:'invalid_request'},400)}
+        if(!b || typeof b.email!=='string'||b.email.length>254||!/^\S+@\S+\.\S+$/.test(b.email)||typeof b.message!=='string'||!b.message.trim()||b.message.length>4000||Object.keys(b).some(k=>!['email','message'].includes(k))) return json({error:'invalid_request'},400);
+        const now=Date.now(), source=request.headers.get('CF-Connecting-IP')||'unknown';
+        const hit=await env.DB.prepare('INSERT INTO contact_hits(source,t) SELECT ?,? WHERE (SELECT count(*) FROM contact_hits WHERE source=? AND t>?)<3 AND (SELECT count(*) FROM contact_hits WHERE source=? AND t>?)<10').bind(source,now,source,now-600000,source,now-86400000).run();
+        if(!hit.meta.changes)return json({error:'rate_limited'},429);
+        await env.DB.batch([env.DB.prepare('DELETE FROM contact_hits WHERE t<?').bind(now-86400000),env.DB.prepare('INSERT INTO shipsite_contact_messages VALUES(?,?,?,?)').bind(crypto.randomUUID(),'/contact/',JSON.stringify({email:b.email,message:b.message.trim()}),new Date(now).toISOString())]);return json({ok:true});
+      }
+      return json({error:'not_found'},404);
+    }
     const response = await env.ASSETS.fetch(request);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
