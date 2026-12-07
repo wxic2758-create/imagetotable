@@ -1,0 +1,176 @@
+{
+  "title": "Imagetotable Pricing | Free and Batch Plans",
+  "description": "Choose a plan for occasional screenshots, weekly batches, or recurring workbooks with one sheet per source.",
+  "h1": "Imagetotable Pricing",
+  "heroText": "For occasional screenshots, weekly batches, or regular reports that need a workbook organized by source.",
+  "ctas": [
+    {
+      "label": "Convert one image free",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "Choose Batch monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "batch"
+    },
+    {
+      "label": "Choose Batch annually",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "batch-year"
+    },
+    {
+      "label": "Choose Batch Plus monthly",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "batch-plus"
+    },
+    {
+      "label": "Choose Batch Plus annually",
+      "href": "/pricing/",
+      "primary": false,
+      "action": "checkout",
+      "product": "batch-plus-year"
+    }
+  ],
+  "sections": [
+    {
+      "id": "plans",
+      "title": "Plans",
+      "body": "Choose the billing period that fits your workload.",
+      "items": [
+        {
+          "title": "Free",
+          "body": "$0. One screenshot at a time, no daily cap. Review against the source and download CSV or XLSX without an account."
+        },
+        {
+          "title": "Batch",
+          "body": "$4 for your first month as a new customer, then $6/month. Review a queue in one place. Up to 20 images per batch and 300 images per month."
+        },
+        {
+          "title": "Batch",
+          "body": "$5/month equivalent; save 17% (rounded). Billed $60 yearly, including at renewal."
+        },
+        {
+          "title": "Batch Plus",
+          "body": "$10/month. Review larger queues of screenshots from multiple sources. Up to 50 images per batch and 500 images per month."
+        },
+        {
+          "title": "Batch Plus",
+          "body": "$8.33/month equivalent; save 17% (rounded). Billed $100 yearly, including at renewal."
+        }
+      ]
+    },
+    {
+      "id": "comparison",
+      "title": "Compare export options",
+      "body": "Choose by how you want the reviewed files delivered.",
+      "table": {
+        "columns": [
+          "Export",
+          "Free",
+          "Batch",
+          "Batch Plus"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "Download the whole batch together",
+              "No",
+              "Yes",
+              "Yes"
+            ],
+            "recordKey": "download-the-whole-batch-together",
+            "observedAt": "2026-12-06T09:10:19.795Z"
+          },
+          {
+            "cells": [
+              "One workbook with a sheet per source",
+              "No",
+              "No",
+              "Yes"
+            ],
+            "recordKey": "one-workbook-with-a-sheet-per-source",
+            "observedAt": "2026-12-06T09:10:19.795Z"
+          }
+        ],
+        "lastCheckedAt": "2026-12-06T09:10:19.795Z"
+      }
+    },
+    {
+      "id": "trust",
+      "title": "Hosted checkout",
+      "body": "[Screenshots stay on your device](/privacy/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "When does my image allowance reset?",
+      "answer": "It resets each subscription month, even on annual billing. Unused capacity does not roll over."
+    },
+    {
+      "question": "Does a failed conversion count?",
+      "answer": "No. Only successfully processed images count toward your paid allowance."
+    },
+    {
+      "question": "How do I stop renewal?",
+      "answer": "Cancel in your account before renewal. Access lasts until the paid period ends, and files you already downloaded remain yours to use."
+    },
+    {
+      "question": "Can I request a refund?",
+      "answer": "Yes. We handle duplicate or incorrect charges and honor refund rights required by law. See the [billing and refund terms](/terms/) for how to send a request."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Product",
+        "name": "Imagetotable",
+        "url": "https://site.example/pricing/"
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "When does my image allowance reset?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It resets each subscription month, even on annual billing. Unused capacity does not roll over."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a failed conversion count?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Only successfully processed images count toward your paid allowance."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do I stop renewal?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Cancel in your account before renewal. Access lasts until the paid period ends, and files you already downloaded remain yours to use."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I request a refund?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. We handle duplicate or incorrect charges and honor refund rights required by law. See the billing and refund terms for how to send a request."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

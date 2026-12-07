@@ -1,0 +1,54 @@
+{
+  "title": "Imagetotable Terms",
+  "description": "Terms for converting screenshots, paying for batch access, cancelling and requesting refunds.",
+  "h1": "Terms of Use",
+  "heroText": "Imagetotable is an independent site run by its owner. It is not affiliated with Microsoft or ExtractTable.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "use",
+      "title": "Using the converter",
+      "body": "Only process screenshots you have permission to use. Check the exported values and their placement before relying on them; recognition can make mistakes.",
+      "items": [
+        {
+          "title": "Misuse and liability",
+          "body": "We may restrict access for unlawful use or abuse. Where law permits, we are not liable for losses caused by relying on unchecked output. Nothing here limits rights that cannot legally be waived."
+        }
+      ]
+    },
+    {
+      "id": "billing",
+      "title": "Subscription charges",
+      "body": "[Paid plans](/pricing/) require an account. Before you agree to pay, checkout shows the first payment, billing period, renewal price and any applicable taxes.",
+      "items": [
+        {
+          "title": "Cancellation",
+          "body": "Stop renewal in your account before the next charge. Your batch access continues through the period you paid for."
+        },
+        {
+          "title": "Refund requests",
+          "body": "Use the [contact form](/contact/) for a duplicate or incorrect charge or a refund required by law. Include your billing email and receipt reference; never send card details."
+        }
+      ]
+    },
+    {
+      "id": "privacy",
+      "title": "Handling your data",
+      "body": "See the [privacy policy](/privacy/) for how screenshots, account details and payment references are handled."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use",
+    "url": "https://site.example/terms/",
+    "author": {
+      "@type": "Organization",
+      "name": "Imagetotable"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Imagetotable"
+    }
+  }
+}

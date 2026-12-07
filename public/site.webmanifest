@@ -1,0 +1,16 @@
+{
+  "name": "Imagetotable",
+  "short_name": "Imagetotable",
+  "description": "Turn a table screenshot into editable cells. Check them against the original and download CSV or XLSX without signing in.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#f3b9c8",
+  "theme_color": "#f3b9c8",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
