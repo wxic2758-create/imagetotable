@@ -1,3 +1,4 @@
+import {events} from './backend/events.mjs';
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -117,6 +118,7 @@ export default {
     const path = new URL(request.url).pathname;
     if (path.startsWith('/api/')) {
       const json = (data,status=200) => Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
+      if(path==='/api/_site/events') return events(request,env);
       if(path==='/api/auth/config') return json({auth_methods:['google'],connected:false});
       if(path==='/api/auth/me') return json({user:null});
       if(path==='/api/auth/logout' && request.method==='POST') return json({ok:true});
