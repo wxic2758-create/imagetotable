@@ -1,0 +1,661 @@
+{
+  "title": "Imagetotable — Convert an image to an editable table",
+  "description": "Turn a table screenshot into editable cells. Check them against the original and download CSV or XLSX without signing in.",
+  "brandName": "Imagetotable",
+  "domain": "imagetotable.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "Imagetotable | Free Image to Table Converter",
+      "description": "Use Imagetotable to turn a table screenshot into editable cells for free. Review the grid against the original and download CSV or XLSX.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Image to Table",
+      "role": "home",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "8d67f09e4a8955af72d3f3f9a9b376b80592690b1a20bcb8e5dd7ee6b5b4d039",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:d53110f480b3509d00163cf951d1a9c1a7a57dc3b5c61645d13f6f85a80be2ec",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Imagetotable Pricing | Free and Batch Plans",
+      "description": "Choose a plan for occasional screenshots, weekly batches, or recurring workbooks with one sheet per source.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "fdb7aaf0b07106c8a0a58823a8645df288ea387fcaedf27406e862dd3dd737ce",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:91042117df04ca7cbde0304c3b8d415cd31f3003fc86b09df5a1ee9c89430c61",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Imagetotable Privacy",
+      "description": "How screenshots, usage counts, account information and payment records are handled.",
+      "index": false,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "82ebb2fd01aef84dbbe5cb0b6ac9f209ab921cc643c0368b7b392f24ae0eca37",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:4a243f981df66e635a91d25f348aed511cd5a81b4a80f328abe2f5d2df554e29",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Imagetotable Terms",
+      "description": "Terms for converting screenshots, paying for batch access, cancelling and requesting refunds.",
+      "index": false,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "48b7764f8574555a7a708baf5683c46cb645ac1d1abcd2e031be74a28158fc7a",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:9f0a2487b69d83f10e6c0e115fab7671cbe92592447e8c8ce6161e9d0e28ac04",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact Imagetotable",
+      "description": "Write to Imagetotable about a table result, batch billing or a privacy request.",
+      "index": false,
+      "canonical": "/contact/",
+      "navLabel": "Contact Imagetotable",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "noindex",
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "f327591dcb337feb60c22b276df3b695ab11b1d81c117928bd19cdef4a23b464",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:a2fa65bbcb06a6b5e76f9e03f90810e0322a869365a7f731b97099922e93778c",
+      "verdict": "not_applicable",
+      "publicExposure": true,
+      "lastModified": "2026-12-07"
+    }
+  ],
+  "nav": [
+    {
+      "label": "Image to Table",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+    "background": "#f3b9c8",
+    "surface": "#ffffff",
+    "text": "#281723",
+    "accent": "#a80e46",
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "sectionSequence": [],
+    "density": "comfortable",
+    "motion": "responsive",
+    "motionMotifs": [
+      "",
+      ""
+    ],
+    "typeScale": 1.45,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 72,
+    "maxWidth": 1248,
+    "colors": {
+      "background": "#f3b9c8",
+      "surface": "#ffffff",
+      "text": "#281723",
+      "accent": "#a80e46",
+      "secondary": "#f6eaf0",
+      "gradient": {
+        "angle": 150,
+        "from": "#eaa4b8",
+        "to": "#dd86a1"
+      },
+      "font": "'Public Sans', Arial, sans-serif",
+      "headingFont": "'Schibsted Grotesk', Arial, sans-serif"
+    },
+    "variantDefaults": {},
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 0.85,
+        "group": 1,
+        "section": 1.2
+      },
+      "textureOpacity": 0
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Keep each number in its column",
+      "lede": "Convert a table screenshot into editable cells, check each value against its source and download the reviewed grid."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
+  },
+  "composition": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "hero",
+              "span": 12
+            }
+          ]
+        },
+        {
+          "type": "tool",
+          "variant": "单格对位：文件框原位展开成两张同坐标校样",
+          "source": "tool",
+          "capability": "review-grid"
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "steps",
+              "source": "example"
+            },
+            {
+              "type": "media",
+              "source": "export"
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "limitations"
+        },
+        {
+          "type": "actions",
+          "source": "closing"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "cards",
+            "source": "plans"
+          },
+          {
+            "type": "table",
+            "source": "comparison"
+          },
+          {
+            "type": "faq",
+            "source": "trust"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "actions",
+            "variant": "可送达的联系表单",
+            "source": "result-help"
+          },
+          {
+            "type": "prose",
+            "source": "account-help"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "task-data"
+          },
+          {
+            "type": "prose",
+            "source": "site-data"
+          },
+          {
+            "type": "prose",
+            "source": "requests"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero"
+          },
+          {
+            "type": "prose",
+            "source": "use"
+          },
+          {
+            "type": "prose",
+            "source": "billing"
+          },
+          {
+            "type": "prose",
+            "source": "privacy"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "hero",
+                "span": 12
+              }
+            ]
+          },
+          {
+            "type": "tool",
+            "variant": "单格对位：文件框原位展开成两张同坐标校样",
+            "source": "tool",
+            "capability": "review-grid"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "steps",
+                "source": "example"
+              },
+              {
+                "type": "media",
+                "source": "export"
+              }
+            ]
+          },
+          {
+            "type": "prose",
+            "source": "limitations"
+          },
+          {
+            "type": "actions",
+            "source": "closing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
+  "capabilities": [],
+  "toolSpecs": [
+    {
+      "id": "review-grid",
+      "title": "Convert a screenshot",
+      "jtbd": "Convert a PNG or JPEG screenshot of one printed English table into editable cells aligned to the source image, then export the reviewed grid as CSV or XLSX.",
+      "inputs": [
+        {
+          "id": "source",
+          "kind": "file",
+          "label": "Choose image",
+          "required": true,
+          "typical": {
+            "kind": "image",
+            "profile": "A 1200px-wide PNG or JPEG screenshot of a stock or delivery report with printed English headers."
+          }
+        }
+      ],
+      "output": {
+        "label": "Reviewed grid",
+        "description": "Editable rows with source boxes and local CSV or XLSX download; announce the measured first-run download size, model loading, text recognition and grid reconstruction."
+      },
+      "acceptance": [
+        {
+          "id": "stock-code",
+          "given": {},
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "0042"
+            },
+            {
+              "kind": "contains",
+              "value": "19"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "@primary"
+            },
+            {
+              "do": "wait-for",
+              "target": "[data-tool-output]",
+              "attr": "data-state",
+              "value": "success",
+              "timeoutMs": 8000
+            },
+            {
+              "do": "assert-text",
+              "target": "[data-cell=A2]",
+              "contains": "0042"
+            },
+            {
+              "do": "click",
+              "target": "[data-cell=B2]"
+            },
+            {
+              "do": "assert-attr",
+              "target": "[data-source-focus]",
+              "attr": "data-coordinate",
+              "equals": "B2"
+            },
+            {
+              "do": "type",
+              "target": "[data-cell=B2]",
+              "text": "19"
+            },
+            {
+              "do": "download",
+              "target": "Download CSV",
+              "minBytes": 19,
+              "type": "csv"
+            },
+            {
+              "do": "select",
+              "target": "[aria-label='Export format']",
+              "value": "xlsx"
+            },
+            {
+              "do": "download",
+              "target": "Download XLSX",
+              "minBytes": 1000,
+              "type": "xlsx"
+            }
+          ],
+          "files": {
+            "source": {
+              "name": "stock.png",
+              "mimeType": "image/png",
+              "base64": "iVBORw0KGgoAAAANSUhEUgAAAPAAAABgCAIAAACsUWiGAAAACXBIWXMAAAsSAAALEgHS3X78AAAD7ElEQVR4nO2d25LbIBAF+f+fJpVKyrtlSzDo0mZQ90tq0YCkozarW7yliKxCrfX/P3Irhgyg0BwKDaDQHAoNoNAcCg2g0BwKDaDQHAoNoNAcCg2g0BwKDaDQHAoNoNAcCg2g0BwKDaDQHAoNoNAcCg2QQOjXK1TZmWEvyiphXi/05mt7d7DMMYjsRWRnzwRSVgnzSqG7b6NevolrHIMZhF443oNC74l7n9PLJK7Q0wndVfYOpxX61kDKKvPFsNARWRsFwSn8s+z8mMvP0J9xvWj0/SnaKm4sWkroY+vYJFK5t974mI8SuhtIiQmdMV5I6M0sGo3x7pHKRwl9IOSyULxjQh/en71eh3NsbMnkicNC10DIcaGzcK/QXfk+f/3tVe792Kh85jn0bxT6FqEjA8Y1LT3qrOQS+h81G8QMHVnaqHxbVALUKckidA1cXD70ovA+oWtCEgn9Ip3WXxP6LSOFnlPoF1mcHhZ6KO5GlzsuCifnkpA3CwCha5LkB4SOx91uGar8XGNc/dm4xJtGSpHiEggz6U2kU0K3LyM227/SOBXnZ412+Hv1db+lkWR8qxIL/erTIF4fqezm2x1zHuKbdyzhSHvZafndPrTqFYR+9Rza22DlXr7nN+DrHLukjuzgtUInjfes0HIsa7kVheZQaACF5lBoAIXmUGgAheZQaACF5lBoAIXmUGgAheZQaACF5lBoAIXmUGgAheZQaACF5lBoAIXmUGgAheZQaIDfrxyLrICvj0I4QwMoNIdCAyg0h0IDKDSHQgMoNIdCAyg0h0IDKDSHQgMoNIdCAyg0h0IDKDSHQgMoNIdCAyg0h0IDKDSHQgMoNIdCJ/g63asq37pcO2bqbx+N1OTNZKIvPG+HGK/c7HVy7St9P3SwLGMgXxZ6M6/NBOOVkY7dMbMcwmOzRres2/gohoWOtMcrP5fGPyGRMadidNaIxBVvfwizCN0+ipGOTzuHVuhTQneV6v4FieBEOyqoQucNZFKh35YemFfi3Uc3bPkZ2nPo6YR+axkSNJHNd9y2KzvUB5NY6HTHz/vQ6wvd9XsZmz3lWF/oxlngejZ7l+MpQg+tKK/N1wrdXVQS5pP7tl2JEd+M+WGErslTyvpg5YDQ2Y+TM/SDnhQG+yp0N42SPyhU6Ii7Z+bX+IDpAB59rxEUJPTQnfx45WbH4Gi5jt/QrBHZ09RpTCH0q08wuwMpK/TQR1ebLxBajmHIAArNodAACs2h0AAKzaHQAArNodAACs2h0AAKzaHQAArNodAACs2h0AAKzaHQAArNodBYyD765rKWW1FoDoUGUGgOhQYY+g9+Ign4KzTx2RGpEH8AA3ZfB3ffzeIAAAAASUVORK5CYII="
+            }
+          }
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Self-hosted pinned Tesseract.js worker, core and fast English model. No file bytes, filenames or cell values leave the tab."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Convert a PNG or JPEG screenshot of one printed English table into editable cells aligned to the source image, then export the reviewed grid as CSV or XLSX."
+    ],
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
+  "publicSalesAllowed": false,
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
+  "demandSelectionHash": "0874d447b0c31b06bda77c827263dfccc1f9411d58b1990b172c8747ddfbeaf3",
+  "assetPlan": [
+    {
+      "path": "/images/home-hero.png",
+      "subject": "hero figure depicting the product's core outcome",
+      "purpose": "",
+      "alt": "illustration of the product's core outcome",
+      "source": "https://images.pexels.com/photos/20209013/pexels-photo-20209013.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+      "sourcePage": "https://www.pexels.com/photo/photo-of-a-sculpture-20209013/",
+      "license": "pexels-license",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "hero-subject",
+      "route": "/",
+      "sectionId": null,
+      "recordKey": null,
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/download-the-whole-batch-together.svg",
+      "subject": "Download the whole batch together",
+      "purpose": "",
+      "alt": "Download the whole batch together",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "download-the-whole-batch-together",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/one-workbook-with-a-sheet-per-source.svg",
+      "subject": "One workbook with a sheet per source",
+      "purpose": "",
+      "alt": "One workbook with a sheet per source",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "one-workbook-with-a-sheet-per-source",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
+  "recipeCss": ":root{--background:#F3B9C8;--surface:#FFFFFF;--text:#281723;--accent:#A80E46;--secondary:#F6EAF0;--gap:64px}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--background);font:18px/1.55 'Public Sans',Arial,sans-serif}h1,h2,h3,.lead{text-wrap:balance}h1,h2{font-family:'Schibsted Grotesk',Arial,sans-serif;letter-spacing:-.045em;line-height:1.02}h1{font-size:clamp(40px,6vw,80px)}p,li,figcaption{text-wrap:pretty}p{max-width:72ch}.container{width:min(1248px,calc(100% - 32px));margin-inline:auto}button,select,input,textarea{font:inherit}button{min-height:48px;border:0;border-radius:6px;background:var(--accent);color:white;padding:8px 24px}button:hover{background:#860C38}button:active{background:#600725}button:disabled,button[aria-disabled=true]{background:#DFB4C3;color:#513944}:focus-visible{outline:3px solid var(--text);outline-offset:4px}a{color:inherit;text-underline-offset:.18em}table{font-variant-numeric:tabular-nums;border-collapse:collapse}.tool{background:var(--surface);border-radius:16px;padding:24px}.drag-over{outline:4px solid var(--accent)}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+    "executableCapabilityIds": [
+      "review-grid"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
+    "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"
+  ],
+  "ogImage": "/images/home-hero.png",
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Image to Table",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact Imagetotable",
+          "href": "/contact/"
+        },
+        {
+          "label": "Privacy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms",
+          "href": "/terms/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "Imagetotable is independent of Microsoft and ExtractTable.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
+}

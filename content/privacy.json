@@ -1,0 +1,53 @@
+{
+  "title": "Imagetotable Privacy",
+  "description": "How screenshots, usage counts, account information and payment records are handled.",
+  "h1": "Privacy",
+  "heroText": "Imagetotable is an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "task-data",
+      "title": "Screenshots and files",
+      "body": "The [converter](/) processes screenshots and cells on your device for both single images and batches. Task data stays in memory until you reset, replace the task or leave; downloads stay wherever you save them."
+    },
+    {
+      "id": "site-data",
+      "title": "Usage and account data",
+      "body": "Usage statistics count actions in aggregate without identifiers or analytics cookies. Files, filenames, table contents and search parameters are not sent with those counts.",
+      "items": [
+        {
+          "title": "Security logs",
+          "body": "Hosting may record limited request information, such as network addresses, to diagnose faults and protect the site."
+        },
+        {
+          "title": "Paid accounts",
+          "body": "We use your email and necessary session storage for sign-in and subscription access. Signing out ends the session. A hosted payment provider handles card details; we keep payment references for billing and disputes."
+        }
+      ]
+    },
+    {
+      "id": "requests",
+      "title": "Your data requests",
+      "body": "Use the [contact form](/contact/) to request access, correction or deletion. We may keep transaction records where required for accounting, legal obligations or open disputes; see the [terms](/terms/) for billing requests."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Privacy",
+    "url": "https://site.example/privacy/",
+    "author": {
+      "@type": "Organization",
+      "name": "Imagetotable"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Imagetotable"
+    }
+  }
+}

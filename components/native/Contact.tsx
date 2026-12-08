@@ -1,0 +1,2 @@
+import Message from "./Message";
+import type {NativeRouteProps} from "./registry";import {Layout,Section} from "./Layout";export default function Contact({content:c}:NativeRouteProps){return <Layout c={c}><Message/>{c.sections.map(s=><Section key={s.id} s={s}/> )}</Layout>}

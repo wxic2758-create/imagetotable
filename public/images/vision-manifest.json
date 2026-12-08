@@ -1,0 +1,37 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-07T00:37:51.999Z",
+  "assets": {
+    "/images/home-hero.png": {
+      "path": "/images/home-hero.png",
+      "width": 1880,
+      "height": 1058,
+      "orientation": "landscape",
+      "dominantColors": [],
+      "contentDescription": "A stylized green geometric figure balances spherical and cylindrical shapes on a pedestal against a layered architectural backdrop.",
+      "subjectTags": [
+        "abstract",
+        "geometric",
+        "figure",
+        "balance",
+        "green",
+        "sculpture"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 92,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-07T00:37:51.999Z",
+      "sourceEtag": "2130988b70c239dff98b19c55abbc9f7"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-07T00:37:51.999Z"
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "title": "Contact Imagetotable",
+  "description": "Write to Imagetotable about a table result, batch billing or a privacy request.",
+  "h1": "Contact Imagetotable",
+  "heroText": "Use the form to write to Imagetotable, an independent site run by its owner.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "result-help",
+      "title": "Conversion feedback",
+      "body": "For a wrong result, describe the table layout, the affected row or column and what you expected instead. For a feature request, describe the screenshot task you cannot finish.",
+      "items": [
+        {
+          "title": "Protect your data",
+          "body": "Use a non-sensitive description. We cannot recover a screenshot or grid after you clear it from your browser."
+        }
+      ]
+    },
+    {
+      "id": "account-help",
+      "title": "Billing and privacy",
+      "body": "For a charge, include your account email and receipt reference, never card details. For a [privacy request](/privacy/), tell us which information you want to access, correct or delete."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "url": "https://site.example/contact/"
+  }
+}
