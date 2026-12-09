@@ -2,7 +2,7 @@
   "title": "Imagetotable — Convert an image to an editable table",
   "description": "Turn a table screenshot into editable cells. Check them against the original and download CSV or XLSX without signing in.",
   "brandName": "Imagetotable",
-  "domain": "imagetotable.shipsite-preview.dev",
+  "domain": "imagetotableai.com",
   "language": "en",
   "locales": [],
   "routes": [
@@ -657,5 +657,10 @@
       "google_sign_in",
       "payment_platform"
     ]
+  },
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-CWB1XYGECB",
+    "clarity": "zq563ht862"
   }
 }

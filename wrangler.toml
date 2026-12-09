@@ -3,6 +3,10 @@ main = "worker.mjs"
 compatibility_date = "2026-07-01"
 compatibility_flags = ["nodejs_compat"]
 workers_dev = true
+routes = [
+  { pattern = "imagetotableai.com", custom_domain = true },
+  { pattern = "www.imagetotableai.com", custom_domain = true }
+]
 
 [assets]
 directory = "dist"
@@ -19,8 +23,13 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-cd1ebf91-0b0-imagetotable.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://imagetotableai.com"
 SHIPSITE_ENVIRONMENT = "production"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "imagetotable-cd1ebf91-production"
+database_id = "a595e2ef-6037-44c6-b40e-21df64cbfcb0"
 
 [env.preview]
 name = "shipsite-site-prj-cd1ebf91-0b0-imagetotable-preview"
@@ -45,6 +54,10 @@ SHIPSITE_ENVIRONMENT = "preview"
 [env.production]
 name = "shipsite-site-prj-cd1ebf91-0b0-imagetotable"
 workers_dev = true
+routes = [
+  { pattern = "imagetotableai.com", custom_domain = true },
+  { pattern = "www.imagetotableai.com", custom_domain = true }
+]
 
 [env.production.assets]
 directory = "dist"
@@ -59,7 +72,7 @@ enabled = true
 binding = "CF_VERSION_METADATA"
 
 [env.production.vars]
-NEXT_PUBLIC_SITE_URL = "https://prj-cd1ebf91-0b0-imagetotable.shipsite-preview.dev"
+NEXT_PUBLIC_SITE_URL = "https://imagetotableai.com"
 SHIPSITE_ENVIRONMENT = "production"
 
 [[env.preview.d1_databases]]
