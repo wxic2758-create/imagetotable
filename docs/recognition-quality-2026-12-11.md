@@ -42,4 +42,17 @@ The default deployment remains local-only. For controlled preview testing, add t
 - Local browser: degraded image restores all 20 cell positions; selectable and scanned PDF both yield their expected grids; cloud opt-in, response rendering and source localization work with a simulated endpoint.
 - The cloud backend uses the documented request schema, and its unit tests mock the remote provider. Real model accuracy is not established by those tests.
 
+### Owner-authorized live model test
+
+The owner authorized two synthetic images, with no production deployment. We ran the existing extraction handler through a localhost-only Wrangler development harness with a real remote Workers AI binding. The harness used an isolated quota stub since the production D1 reservation had already been tested in SQLite. No customer files were used.
+
+| Synthetic fixture | Optimized local OCR | Live cloud result | Elapsed |
+| --- | --- | --- | --- |
+| 450-pixel compressed low-contrast table | 20/20 exact cell positions | HTTP 502 `vision_failed`; no rows | 75.061 s |
+| Ruled inventory with wrapped descriptions and an interior blank row | Expected 5 × 4 grid | HTTP 502 `vision_failed`; no rows | 75.044 s |
+
+For the second request, a temporary diagnostic around `env.AI.run` captured `InferenceUpstreamError` with an internal-error message after approximately 75 seconds. A read-only Workers AI catalog query confirmed that `@cf/qwen/qwen3.8-27b` is listed and supports vision. The failure occurred through the remote development binding and does not establish whether the underlying model or the remote development transport caused the error. Neither request returned table data or token usage; cloud accuracy and actual billed usage remain unmeasured.
+
+**Release decision:** keep vision AI disabled. The temporary server was stopped, no additional inference requests were issued, and the validated local recognition path remains available. A controlled test through another supported access path or a different provider is needed before enabling cloud recognition.
+
 The primary language remains English while the 36 target UI languages in `lib/localization-plan.json` await stable source copy. The OCR language scope is a separate capability.
