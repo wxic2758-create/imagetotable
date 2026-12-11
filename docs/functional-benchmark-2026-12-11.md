@@ -17,9 +17,10 @@ The reference guest interface also offers paste, To Word, and Word/TXT upload, a
 - Align table cells against visible rules when present and against repeated text columns otherwise. Keep empty cells and source coordinates for review.
 - Render one selected PDF page locally, then use the same OCR and review path as images. The render width is capped at 1500 pixels: the 2000-pixel render looked clear but caused Tesseract to miss most table text in the browser test.
 - Match user-requested field names against printed labels, with a small set of `Number`/`No` aliases. Blank matches stay editable. This is label matching, not semantic inference.
+- Accept dropped files and pasted clipboard images alongside the file picker.
 
 ## Verification and limits
 
-The OCR fixtures test bordered and borderless tables, a blank cell, leading zeros, receipt quantities, and requested receipt fields. Local browser runs confirmed the image-only PDF result, selected page 2 of a two-page PDF, and downloaded an XLSX with the expected four rows. Build and OCR tests pass. The local static file server cannot accept the site's telemetry POST; that does not affect conversion or export.
+The OCR fixtures test bordered and borderless tables, a blank cell, leading zeros, receipt quantities, and requested receipt fields. Local browser runs confirmed pasted PNG and dropped PDF previews, the image-only PDF result, selected page 2 of a two-page PDF, and downloaded an XLSX with the expected four rows. Build and OCR tests pass. The local static file server cannot accept the site's telemetry POST; that does not affect conversion or export.
 
 This does not reproduce the reference site's AI inference, handwriting handling, batch processing, Word conversion, or multilingual OCR. The existing product is English-only. The repository records the agreed 36-language target in `lib/localization-plan.json`; this change is in the English primary-language stage, with translation and separate AI review pending source-copy stabilization.

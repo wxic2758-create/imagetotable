@@ -19,6 +19,7 @@
 const primary = {
   converterTitle: 'Convert an image or PDF',
   chooseFile: 'Choose a PNG, JPEG, or PDF',
+  pasteDropHint: 'You can also drop a file here or paste an image from the clipboard.',
   fieldsLabel: 'Columns to extract (optional, separated by commas)',
   fieldsHint: 'Leave blank to detect a table. For a form or receipt, enter its printed labels.',
   fieldsPlaceholder: 'Invoice Number, Date, Customer, Total',

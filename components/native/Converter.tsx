@@ -49,6 +49,20 @@ export default function Converter({ language = 'en' }: { language?: string }) {
     if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
   }, []);
 
+  useEffect(() => {
+    function onPaste(event: ClipboardEvent) {
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest('input, textarea, [contenteditable="true"]')) return;
+      const image = Array.from(event.clipboardData?.items ?? [])
+        .find(item => item.type === 'image/png' || item.type === 'image/jpeg')?.getAsFile();
+      if (!image) return;
+      event.preventDefault();
+      void selectFile(image);
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  });
+
   function stop(message = '') {
     runToken.current += 1;
     const current = workerRef.current;
@@ -209,9 +223,10 @@ export default function Converter({ language = 'en' }: { language?: string }) {
 
   const selected = grid[focusedCell[0]]?.[focusedCell[1]];
   const selectedCoordinate = coordinate(focusedCell[0], focusedCell[1]);
-  return <section id="converter" data-tool-id="review-grid" data-capability="review-grid" data-operation="tool-spec">
+  return <section id="converter" data-tool-id="review-grid" data-capability="review-grid" data-operation="tool-spec" onDragOver={event => { if (Array.from(event.dataTransfer.types).includes('Files')) event.preventDefault(); }} onDrop={event => { event.preventDefault(); void selectFile(event.dataTransfer.files[0]); }}>
     <h2>{t.converterTitle}</h2>
     <label>{t.chooseFile}<input data-tool-input="source" name="source" type="file" accept="image/png,image/jpeg,application/pdf" onChange={onInput}/></label>
+    <p>{t.pasteDropHint}</p>
     {pageCount > 1 && <label>{t.pageLabel}<select value={pageNumber} onChange={event => void selectPage(Number(event.currentTarget.value))}>{Array.from({ length: pageCount }, (_, index) => <option key={index + 1} value={index + 1}>{index + 1}</option>)}</select></label>}
     <label>{t.fieldsLabel}<input type="text" value={fieldsInput} disabled={busy} onChange={event => { setFieldsInput(event.currentTarget.value); setGrid([]); setStatus(''); attemptRef.current = ''; startsRef.current = 0; }} placeholder={t.fieldsPlaceholder}/></label>
     <p>{t.fieldsHint}</p>
