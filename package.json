@@ -16,7 +16,7 @@
     "precf-build": "node scripts/copy-pdf-assets.mjs",
     "cf-build": "opennextjs-cloudflare build",
     "cf-preview": "opennextjs-cloudflare preview",
-    "test:ocr": "node --experimental-strip-types --test tests/ocr-grid.test.mjs"
+    "test:ocr": "node --experimental-strip-types --test tests/ocr-*.test.mjs tests/pdf-text.test.mjs tests/vision*.test.mjs"
   },
   "dependencies": {
     "@opennextjs/cloudflare": "1.20.16",

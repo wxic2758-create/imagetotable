@@ -8,12 +8,12 @@
     {
       "id": "task-data",
       "title": "Screenshots and files",
-      "body": "The [converter](/) processes images, selected PDF pages, and extracted cells on your device. Task data stays in memory until you replace the file or leave; downloads stay wherever you save them."
+      "body": "Local recognition in the [converter](/) processes images, selected PDF pages, and extracted cells on your device. Task data stays in memory until you replace the file or leave; downloads stay wherever you save them. If vision AI is available and you explicitly choose it, the selected page and requested column names are sent to Cloudflare Workers AI for extraction. Our site does not store the uploaded image or its contents. Local recognition remains available without sending your file."
     },
     {
       "id": "site-data",
       "title": "Usage and account data",
-      "body": "Usage statistics count actions in aggregate without identifiers or analytics cookies. Files, filenames, table contents and search parameters are not sent with those counts.",
+      "body": "Usage statistics count actions in aggregate without identifiers or analytics cookies. Files, filenames, table contents and search parameters are not sent with those counts. When vision AI is available, a daily hash derived from the network address limits requests per visitor; only the quota counter is retained until expiration and cleanup.",
       "items": [
         {
           "title": "Security logs",

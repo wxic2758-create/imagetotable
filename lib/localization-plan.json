@@ -8,7 +8,7 @@
   ],
   "publishedLanguages": ["en"],
   "stage": "primary-language-feature-development",
-  "sourceCopyVersion": "2026-12-11-functional-extraction",
+  "sourceCopyVersion": "2026-12-11-recognition-quality",
   "translationReview": "pending-primary-language-stabilization",
   "reviewMethod": "AI translation followed by separate AI review for each locale"
 }

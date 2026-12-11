@@ -2,7 +2,7 @@
   "title": "Imagetotable | Free Image to Table Converter",
   "description": "Turn a printed English table in an image or PDF page into editable cells. Extract labeled fields from forms and receipts, then download CSV or XLSX.",
   "h1": "Imagetotable: Image to Table Converter",
-  "heroText": "Imagetotable turns a printed table in an image or PDF page into editable cells. You can also extract labeled fields from a form or receipt. Convert one page at a time for free, with no account and no daily cap.",
+  "heroText": "Imagetotable turns a printed table in an image or PDF page into editable cells. You can also extract labeled fields from a form or receipt. Local conversion is free, one page at a time, with no account and no daily cap.",
   "ctas": [
     {
       "label": "Convert my file",
@@ -14,7 +14,7 @@
     {
       "id": "tool",
       "title": "Convert an image or PDF page",
-      "body": "Use a PNG, JPEG, or PDF with printed English text. For a table, leave Columns to extract blank. For a form or receipt, enter its printed labels separated by commas. Recognition runs on your device; see [how your files are handled](/privacy/).",
+      "body": "Use a PNG, JPEG, or PDF with printed English text. For a table, leave Columns to extract blank. For a form or receipt, enter its printed labels separated by commas. Local recognition reads usable PDF text directly and processes images on your device; see [how your files are handled](/privacy/).",
       "items": [
         {
           "title": "While it works",
@@ -63,7 +63,7 @@
       "items": [
         {
           "title": "Outside the intended scope",
-          "body": "Handwritten entries, multiple tables in one page, and complex merged cells are not supported workflows. Field extraction matches printed labels; it cannot infer missing values. See the [terms of use](/terms/) before relying on exported values."
+          "body": "Local recognition is designed for printed tables. Handwritten entries, multiple tables in one page, and complex merged cells may not be read correctly. Local field extraction matches printed labels. See the [terms of use](/terms/) before relying on exported values."
         }
       ]
     },
