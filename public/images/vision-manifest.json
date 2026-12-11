@@ -1,37 +1,32 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-07T00:37:51.999Z",
+  "updatedAt": "2026-12-11T00:00:00.000Z",
   "assets": {
     "/images/home-hero.png": {
       "path": "/images/home-hero.png",
-      "width": 1880,
-      "height": 1058,
+      "width": 1200,
+      "height": 630,
       "orientation": "landscape",
       "dominantColors": [],
-      "contentDescription": "A stylized green geometric figure balances spherical and cylindrical shapes on a pedestal against a layered architectural backdrop.",
+      "contentDescription": "Original Imagetotable share card with headline and editable spreadsheet preview.",
       "subjectTags": [
-        "abstract",
-        "geometric",
-        "figure",
-        "balance",
-        "green",
-        "sculpture"
+        "product",
+        "table",
+        "spreadsheet",
+        "screenshot"
       ],
-      "composition": "full-scene",
-      "textDensity": "none",
-      "qualityScore": 92,
+      "composition": "text-and-interface",
+      "textDensity": "medium",
       "suitableRoles": [
         "hero-subject",
         "section-media",
         "gallery-media"
       ],
       "usage": "page",
-      "annotator": "vlm",
-      "annotatedAt": "2026-12-07T00:37:51.999Z",
-      "sourceEtag": "2130988b70c239dff98b19c55abbc9f7"
+      "annotator": "site-author",
+      "annotatedAt": "2026-12-11T00:00:00.000Z",
+      "sourceEtag": "original-2026-12-11"
     }
   },
-  "vision": {
-    "lastVlmSuccessAt": "2026-12-07T00:37:51.999Z"
-  }
+  "vision": {}
 }

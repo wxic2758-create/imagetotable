@@ -1,7 +1,7 @@
 {
   "/images/home-hero.png": {
-    "width": 1880,
-    "height": 1058,
+    "width": 1200,
+    "height": 630,
     "variants": [
       {
         "src": "/images/derived/home-hero.w480.avif",
@@ -14,11 +14,6 @@
         "format": "avif"
       },
       {
-        "src": "/images/derived/home-hero.w1440.avif",
-        "width": 1440,
-        "format": "avif"
-      },
-      {
         "src": "/images/derived/home-hero.w480.webp",
         "width": 480,
         "format": "webp"
@@ -27,10 +22,21 @@
         "src": "/images/derived/home-hero.w960.webp",
         "width": 960,
         "format": "webp"
+      }
+    ]
+  },
+  "/images/sample-table.png": {
+    "width": 240,
+    "height": 96,
+    "variants": [
+      {
+        "src": "/images/derived/sample-table.w240.avif",
+        "width": 240,
+        "format": "avif"
       },
       {
-        "src": "/images/derived/home-hero.w1440.webp",
-        "width": 1440,
+        "src": "/images/derived/sample-table.w240.webp",
+        "width": 240,
         "format": "webp"
       }
     ]

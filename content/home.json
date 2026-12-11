@@ -1,76 +1,92 @@
 {
-  "title": "Imagetotable | Free Image to Table Converter",
-  "description": "Use Imagetotable to turn a table screenshot into editable cells for free. Review the grid against the original and download CSV or XLSX.",
-  "h1": "Imagetotable: Image to Table Converter",
-  "heroText": "Imagetotable turns a table screenshot into editable cells without making you retype each row. Convert one image at a time for free, with no account and no daily cap.",
+  "title": "Image to Table Converter — Free CSV & Excel Export | Imagetotable",
+  "description": "Turn a PNG or JPEG table screenshot into editable cells. Check every value beside the original image, then download CSV or Excel. Free, private, no account.",
+  "h1": "Turn a table screenshot into an editable spreadsheet",
+  "heroText": "Upload a clear image of a printed table, review the cells beside the original, and download CSV or Excel. Free to use, with no account required.",
   "ctas": [
     {
-      "label": "Convert my screenshot",
-      "href": "/#tool",
+      "label": "Convert an image now",
+      "href": "/#converter",
       "primary": true
+    },
+    {
+      "label": "See how it works",
+      "href": "/#how-it-works"
     }
   ],
   "sections": [
     {
-      "id": "tool",
-      "title": "Convert a screenshot",
-      "body": "Use a PNG or JPEG of one printed English table. Recognition runs on your device; see [how your files are handled](/privacy/).",
-      "items": [
+      "id": "how-it-works",
+      "title": "From screenshot to spreadsheet in three steps",
+      "body": "A simple workflow for one printed English table at a time.",
+      "steps": [
         {
-          "title": "While it works",
-          "body": "The first run can spend time loading the recognition files. Progress shows whether the tool is reading the text or building the grid, and you can cancel if you picked the wrong image."
+          "title": "1. Upload your table",
+          "body": "Choose a clear PNG or JPEG screenshot. Keep the column headings and every row in the crop."
         },
         {
-          "title": "Working through a stack?",
-          "body": "See [batch conversion plans](/pricing/) if you often need to review several sources before downloading."
+          "title": "2. Check the cells",
+          "body": "Review the extracted grid next to the original. Select a cell to see where it came from, then correct anything that needs attention."
+        },
+        {
+          "title": "3. Download your file",
+          "body": "Export the reviewed table as CSV for data imports or XLSX for an editable Excel workbook."
         }
       ]
     },
     {
-      "id": "example",
-      "title": "Check the column first",
-      "body": "When you review cells, start with rows and columns before fixing spelling. A correct number in the wrong column is easy to miss.",
-      "steps": [
+      "id": "review",
+      "title": "Keep every number in the right column",
+      "body": "Before export, follow each header down the table and check blanks, identifiers, and amounts against the source image.",
+      "items": [
         {
           "title": "Match the headers",
-          "body": "In a stock report with separate columns for ordered and received quantities, follow each column header down to the first row. Make sure the values line up with the right heading."
+          "body": "Check that each value sits under the right column, especially when adjacent columns contain similar numbers."
         },
         {
-          "title": "Trace an empty cell",
-          "body": "If a received quantity is blank in the original image, check that the next value has not shifted left to fill it. Use the source location for the selected cell to spot the shift."
+          "title": "Trace empty cells",
+          "body": "If the original has a blank, make sure the next value has not shifted into its place."
         },
         {
-          "title": "Read identifiers digit by digit",
-          "body": "A stock code such as 0042 is not the quantity 42. Restore any missing leading zeros before exporting."
+          "title": "Preserve leading zeros",
+          "body": "Codes such as 0042 should stay as 0042. Set identifier columns to text when importing a CSV into a spreadsheet."
         }
       ]
     },
     {
       "id": "export",
-      "title": "Pick an export format",
-      "body": "Choose CSV export for a plain-text data import or XLSX export for an editable workbook. When importing a CSV, set identifier columns to text so your spreadsheet does not drop their leading zeros.",
+      "title": "Choose the file your workflow needs",
+      "body": "Both download formats use the cells you reviewed and edited.",
       "items": [
         {
-          "title": "Already in a workbook?",
-          "body": "[Microsoft’s Data from Picture guide](https://support.microsoft.com/en-us/office/insert-data-from-picture-3c1bb58d-2c59-4bc0-b04a-a671a6868fd7) shows how to insert data directly in Excel for Microsoft 365 (read December 6, 2026). Here you can finish reviewing before opening a spreadsheet."
+          "title": "CSV",
+          "body": "A compact text file for importing into a database, spreadsheet, or reporting tool."
+        },
+        {
+          "title": "Excel (XLSX)",
+          "body": "An editable workbook you can open and continue working on in Excel or other spreadsheet software."
         }
       ]
     },
     {
       "id": "limitations",
-      "title": "Start with a clean crop",
-      "body": "Keep the entire table in frame, including its column headers, and leave surrounding notes out. Blur or skew can make characters or boundaries uncertain, but you can still proceed if the image opens.",
+      "title": "Start with a clean, readable crop",
+      "body": "The converter works best with one printed English table in a PNG or JPEG. Recognition runs locally in your browser; your image and cell contents are not uploaded.",
       "items": [
         {
-          "title": "Outside the intended scope",
-          "body": "Handwritten entries, scanned documents, multiple tables in one image, and complex merged cells are not supported workflows. See the [terms of use](/terms/) before relying on exported values."
+          "title": "For best results",
+          "body": "Keep the full table and headers in frame, use a sharp image, and remove surrounding notes."
+        },
+        {
+          "title": "Current limits",
+          "body": "Handwriting, complex merged cells, multiple tables in one image, and scanned documents are outside the intended workflow. Always verify exported values before relying on them."
         }
       ]
     },
     {
       "id": "closing",
-      "title": "Ready to convert?",
-      "body": "Return to the converter when you have your screenshot."
+      "title": "Ready to leave manual retyping behind?",
+      "body": "Bring your screenshot to the converter and make the final table your own."
     }
   ],
   "schema": {
@@ -89,5 +105,6 @@
         }
       }
     ]
-  }
+  },
+  "eyebrow": "IMAGE TO TABLE CONVERTER"
 }

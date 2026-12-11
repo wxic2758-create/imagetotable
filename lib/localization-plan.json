@@ -1,0 +1,14 @@
+{
+  "sourceLanguage": "en",
+  "targetLanguages": [
+    "en", "ar", "ca", "cs", "da", "de", "el", "es-ES", "es-MX",
+    "fi", "fr-FR", "fr-CA", "he", "hi", "hr", "hu", "id", "it",
+    "ja", "ko", "ms", "nl", "no", "pl", "pt-BR", "pt-PT", "ro",
+    "ru", "sk", "sv", "th", "tr", "uk", "vi", "zh-CN", "zh-TW"
+  ],
+  "publishedLanguages": ["en"],
+  "stage": "primary-language-revision",
+  "sourceCopyVersion": "2026-12-11-home-and-converter",
+  "translationReview": "pending-primary-copy-approval",
+  "reviewMethod": "AI translation followed by separate AI review for each locale"
+}

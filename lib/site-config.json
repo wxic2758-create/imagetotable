@@ -1,6 +1,6 @@
 {
-  "title": "Imagetotable — Convert an image to an editable table",
-  "description": "Turn a table screenshot into editable cells. Check them against the original and download CSV or XLSX without signing in.",
+  "title": "Imagetotable — Free image to table converter",
+  "description": "Convert a printed table screenshot into editable cells, then download a reviewed CSV or Excel file.",
   "brandName": "Imagetotable",
   "domain": "imagetotableai.com",
   "language": "en",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Imagetotable | Free Image to Table Converter",
-      "description": "Use Imagetotable to turn a table screenshot into editable cells for free. Review the grid against the original and download CSV or XLSX.",
+      "title": "Image to Table Converter — Free CSV & Excel Export | Imagetotable",
+      "description": "Turn a PNG or JPEG table screenshot into editable cells. Check every value beside the original image, then download CSV or Excel. Free, private, no account.",
       "index": true,
       "canonical": "/",
       "navLabel": "Image to Table",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:d53110f480b3509d00163cf951d1a9c1a7a57dc3b5c61645d13f6f85a80be2ec",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/pricing/",
@@ -170,10 +170,10 @@
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#f3b9c8",
+    "background": "#f6f8fc",
     "surface": "#ffffff",
-    "text": "#281723",
-    "accent": "#a80e46",
+    "text": "#17233b",
+    "accent": "#315eea",
     "font": "system-ui, sans-serif"
   },
   "visual": {
@@ -190,15 +190,15 @@
     "contentMeasure": 72,
     "maxWidth": 1248,
     "colors": {
-      "background": "#f3b9c8",
+      "background": "#f6f8fc",
       "surface": "#ffffff",
-      "text": "#281723",
-      "accent": "#a80e46",
-      "secondary": "#f6eaf0",
+      "text": "#17233b",
+      "accent": "#315eea",
+      "secondary": "#eaf0ff",
       "gradient": {
         "angle": 150,
-        "from": "#eaa4b8",
-        "to": "#dd86a1"
+        "from": "#f6f8fc",
+        "to": "#eaf0ff"
       },
       "font": "'Public Sans', Arial, sans-serif",
       "headingFont": "'Schibsted Grotesk', Arial, sans-serif"
@@ -215,8 +215,8 @@
     },
     "firstScreenBrief": "",
     "brandVoice": {
-      "headline": "Keep each number in its column",
-      "lede": "Convert a table screenshot into editable cells, check each value against its source and download the reviewed grid."
+      "headline": "Turn a table screenshot into an editable spreadsheet",
+      "lede": "Upload, review every cell against the original, and download CSV or Excel."
     },
     "signatureObject": "",
     "subjectInventory": []
@@ -548,14 +548,14 @@
   "assetPlan": [
     {
       "path": "/images/home-hero.png",
-      "subject": "hero figure depicting the product's core outcome",
+      "subject": "Product illustration showing a reviewed table",
       "purpose": "",
-      "alt": "illustration of the product's core outcome",
-      "source": "https://images.pexels.com/photos/20209013/pexels-photo-20209013.png?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/photo-of-a-sculpture-20209013/",
-      "license": "pexels-license",
+      "alt": "Imagetotable converts a screenshot to editable table cells",
+      "source": "original-vector-illustration",
+      "sourcePage": null,
+      "license": "original",
       "attribution": "",
-      "kind": "decorative",
+      "kind": "informative",
       "role": "hero-subject",
       "route": "/",
       "sectionId": null,
@@ -601,7 +601,7 @@
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#F3B9C8;--surface:#FFFFFF;--text:#281723;--accent:#A80E46;--secondary:#F6EAF0;--gap:64px}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--background);font:18px/1.55 'Public Sans',Arial,sans-serif}h1,h2,h3,.lead{text-wrap:balance}h1,h2{font-family:'Schibsted Grotesk',Arial,sans-serif;letter-spacing:-.045em;line-height:1.02}h1{font-size:clamp(40px,6vw,80px)}p,li,figcaption{text-wrap:pretty}p{max-width:72ch}.container{width:min(1248px,calc(100% - 32px));margin-inline:auto}button,select,input,textarea{font:inherit}button{min-height:48px;border:0;border-radius:6px;background:var(--accent);color:white;padding:8px 24px}button:hover{background:#860C38}button:active{background:#600725}button:disabled,button[aria-disabled=true]{background:#DFB4C3;color:#513944}:focus-visible{outline:3px solid var(--text);outline-offset:4px}a{color:inherit;text-underline-offset:.18em}table{font-variant-numeric:tabular-nums;border-collapse:collapse}.tool{background:var(--surface);border-radius:16px;padding:24px}.drag-over{outline:4px solid var(--accent)}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
+  "recipeCss": ":root{--background:#f6f8fc;--surface:#fff;--text:#17233b;--accent:#315eea;--secondary:#eaf0ff}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--background);font:16px/1.5 system-ui,sans-serif}button,input,select,textarea{font:inherit}:focus-visible{outline:3px solid #315eea;outline-offset:3px}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
@@ -611,10 +611,7 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"
-  ],
+  "fontLinks": [],
   "ogImage": "/images/home-hero.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [

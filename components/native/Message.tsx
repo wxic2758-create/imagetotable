@@ -1,8 +1,10 @@
 'use client';
 
 import { useState, type FormEvent } from 'react';
+import { uiStringsFor } from '../../lib/ui-strings';
 
-export default function Message() {
+export default function Message({ language = 'en' }: { language?: string }) {
+  const t = uiStringsFor(language);
   const [status, setStatus] = useState('');
   const [busy, setBusy] = useState(false);
 
@@ -14,12 +16,12 @@ export default function Message() {
     const email = String(fields.get('email') ?? '').trim();
     const message = String(fields.get('message') ?? '').trim();
     if (!message) {
-      setStatus('Write a message before sending.');
+      setStatus(t.contactMissing);
       form.querySelector('textarea')?.focus();
       return;
     }
     setBusy(true);
-    setStatus('Sending…');
+    setStatus(t.contactSending);
     try {
       const response = await fetch('/api/_site/contact', {
         method: 'POST',
@@ -27,15 +29,15 @@ export default function Message() {
         body: JSON.stringify({ email, message }),
       });
       if (response.status === 429) {
-        setStatus('Too many messages. Please try again later.');
+        setStatus(t.contactRateLimit);
       } else if (!response.ok || (await response.json())?.ok !== true) {
-        setStatus('Could not confirm delivery. Your message is still here.');
+        setStatus(t.contactError);
       } else {
         form.reset();
-        setStatus('Your message was sent.');
+        setStatus(t.contactSuccess);
       }
     } catch {
-      setStatus('Could not confirm delivery. Your message is still here.');
+      setStatus(t.contactError);
     } finally {
       setBusy(false);
     }
@@ -43,9 +45,9 @@ export default function Message() {
 
   return (
     <form data-shipsite-contact method="post" action="/api/_site/contact" onSubmit={send}>
-      <label>Your email<input type="email" name="email" autoComplete="email" required maxLength={254} readOnly={busy} /></label>
-      <label>Message<textarea name="message" required maxLength={4000} rows={5} readOnly={busy} /></label>
-      <button type="submit" disabled={busy}>Send message</button>
+      <label>{t.contactEmail}<input type="email" name="email" autoComplete="email" required maxLength={254} readOnly={busy} /></label>
+      <label>{t.contactMessage}<textarea name="message" required maxLength={4000} rows={5} readOnly={busy} /></label>
+      <button type="submit" disabled={busy}>{t.contactSend}</button>
       <p data-shipsite-status role="status" aria-live="polite">{status}</p>
     </form>
   );

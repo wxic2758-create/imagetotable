@@ -1,9 +1,10 @@
 {
   "available": [
-    "/images/home-hero.png",
-    "/images/vision-manifest.json",
     "/images/entities/download-the-whole-batch-together.svg",
-    "/images/entities/one-workbook-with-a-sheet-per-source.svg"
+    "/images/entities/one-workbook-with-a-sheet-per-source.svg",
+    "/images/home-hero.png",
+    "/images/sample-table.png",
+    "/images/vision-manifest.json"
   ],
   "missing": []
 }

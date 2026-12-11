@@ -1,6 +1,10 @@
-// The site's own visual recipe, written by the design stage and owned by the
-// site's engineer from then on. PageRenderer links it in every page's <head>;
-// the platform ships no stylesheet of its own, so the site's look is this
-// recipe and the styles its engineer writes. Rules that fetch, execute or
-// cover the page are not allowed in it.
-export const recipeStyles: string = ":root{--background:#F3B9C8;--surface:#FFFFFF;--text:#281723;--accent:#A80E46;--secondary:#F6EAF0;--gap:64px}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--background);font:18px/1.55 'Public Sans',Arial,sans-serif}h1,h2,h3,.lead{text-wrap:balance}h1,h2{font-family:'Schibsted Grotesk',Arial,sans-serif;letter-spacing:-.045em;line-height:1.02}h1{font-size:clamp(40px,6vw,80px)}p,li,figcaption{text-wrap:pretty}p{max-width:72ch}.container{width:min(1248px,calc(100% - 32px));margin-inline:auto}button,select,input,textarea{font:inherit}button{min-height:48px;border:0;border-radius:6px;background:var(--accent);color:white;padding:8px 24px}button:hover{background:#860C38}button:active{background:#600725}button:disabled,button[aria-disabled=true]{background:#DFB4C3;color:#513944}:focus-visible{outline:3px solid var(--text);outline-offset:4px}a{color:inherit;text-underline-offset:.18em}table{font-variant-numeric:tabular-nums;border-collapse:collapse}.tool{background:var(--surface);border-radius:16px;padding:24px}.drag-over{outline:4px solid var(--accent)}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}";
+// Shared document defaults. The native pages own their component styles in site.css.
+export const recipeStyles = `
+:root{--background:#f6f8fc;--surface:#fff;--text:#17233b;--accent:#315eea;--secondary:#eaf0ff}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--text);background:var(--background);font:16px/1.5 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input,select,textarea{font:inherit}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+`;

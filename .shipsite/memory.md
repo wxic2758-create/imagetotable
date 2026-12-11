@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-11 · Improve both the live site's visual experience and image-to-table recognition — owner's words: "两者都需要改" — why: the current home page and extraction results are both unsatisfactory.
 
 ## Never do
 _(none yet)_
