@@ -17,8 +17,31 @@
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  converterTitle: 'Convert an image or PDF',
+  chooseFile: 'Choose a PNG, JPEG, or PDF',
+  fieldsLabel: 'Columns to extract (optional, separated by commas)',
+  fieldsHint: 'Leave blank to detect a table. For a form or receipt, enter its printed labels.',
+  fieldsPlaceholder: 'Invoice Number, Date, Customer, Total',
+  pageLabel: 'PDF page',
+  convert: 'Convert file',
+  cancel: 'Cancel',
+  canceled: 'Conversion canceled.',
+  loadingPdf: 'Opening PDF page',
+  loadingOcr: 'Loading English recognition files',
+  readingText: 'Reading printed text',
+  buildingGrid: 'Building the review grid',
+  reviewGrid: 'Review your cells before downloading.',
+  reviewFields: 'Review extracted fields before downloading. Blank values need manual correction.',
+  errorFormat: 'Choose a PNG, JPEG, or PDF file.',
+  errorImage: 'Could not open this image. Choose a different file.',
+  errorPdf: 'Could not open this PDF. Try a different file or page.',
+  errorNoText: 'No printed text found. Try a sharper image or page.',
+  errorOcr: 'Could not read this file.',
+  exportFormat: 'Export format',
+  download: 'Download',
+  sourceAlt: 'Original source page',
+  reviewedGrid: 'Reviewed grid',
+  cellEdit: 'Press Enter to edit.',
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

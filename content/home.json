@@ -1,11 +1,11 @@
 {
   "title": "Imagetotable | Free Image to Table Converter",
-  "description": "Use Imagetotable to turn a table screenshot into editable cells for free. Review the grid against the original and download CSV or XLSX.",
+  "description": "Turn a printed English table in an image or PDF page into editable cells. Extract labeled fields from forms and receipts, then download CSV or XLSX.",
   "h1": "Imagetotable: Image to Table Converter",
-  "heroText": "Imagetotable turns a table screenshot into editable cells without making you retype each row. Convert one image at a time for free, with no account and no daily cap.",
+  "heroText": "Imagetotable turns a printed table in an image or PDF page into editable cells. You can also extract labeled fields from a form or receipt. Convert one page at a time for free, with no account and no daily cap.",
   "ctas": [
     {
-      "label": "Convert my screenshot",
+      "label": "Convert my file",
       "href": "/#tool",
       "primary": true
     }
@@ -13,12 +13,12 @@
   "sections": [
     {
       "id": "tool",
-      "title": "Convert a screenshot",
-      "body": "Use a PNG or JPEG of one printed English table. Recognition runs on your device; see [how your files are handled](/privacy/).",
+      "title": "Convert an image or PDF page",
+      "body": "Use a PNG, JPEG, or PDF with printed English text. For a table, leave Columns to extract blank. For a form or receipt, enter its printed labels separated by commas. Recognition runs on your device; see [how your files are handled](/privacy/).",
       "items": [
         {
           "title": "While it works",
-          "body": "The first run can spend time loading the recognition files. Progress shows whether the tool is reading the text or building the grid, and you can cancel if you picked the wrong image."
+          "body": "The first run can spend time loading the recognition files. Progress shows whether the tool is reading the text or building the grid, and you can cancel if you picked the wrong file."
         },
         {
           "title": "Working through a stack?",
@@ -59,11 +59,11 @@
     {
       "id": "limitations",
       "title": "Start with a clean crop",
-      "body": "Keep the entire table in frame, including its column headers, and leave surrounding notes out. Blur or skew can make characters or boundaries uncertain, but you can still proceed if the image opens.",
+      "body": "Keep the entire table in frame, including its column headers. For a PDF, choose one page at a time. Blur or skew can make characters or boundaries uncertain, so review the output before exporting.",
       "items": [
         {
           "title": "Outside the intended scope",
-          "body": "Handwritten entries, scanned documents, multiple tables in one image, and complex merged cells are not supported workflows. See the [terms of use](/terms/) before relying on exported values."
+          "body": "Handwritten entries, multiple tables in one page, and complex merged cells are not supported workflows. Field extraction matches printed labels; it cannot infer missing values. See the [terms of use](/terms/) before relying on exported values."
         }
       ]
     },

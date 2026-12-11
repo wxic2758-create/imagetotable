@@ -8,7 +8,7 @@
     {
       "id": "task-data",
       "title": "Screenshots and files",
-      "body": "The [converter](/) processes screenshots and cells on your device for both single images and batches. Task data stays in memory until you reset, replace the task or leave; downloads stay wherever you save them."
+      "body": "The [converter](/) processes images, selected PDF pages, and extracted cells on your device. Task data stays in memory until you replace the file or leave; downloads stay wherever you save them."
     },
     {
       "id": "site-data",
