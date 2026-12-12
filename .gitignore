@@ -5,3 +5,5 @@ dist/
 public/pdfjs/
 public/runtime/
 tsconfig.tsbuildinfo
+
+.wrangler/

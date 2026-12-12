@@ -1,14 +1,7 @@
 {
   "sourceLanguage": "en",
-  "targetLanguages": [
-    "en", "ar", "ca", "cs", "da", "de", "el", "es-ES", "es-MX",
-    "fi", "fr-FR", "fr-CA", "he", "hi", "hr", "hu", "id", "it",
-    "ja", "ko", "ms", "nl", "no", "pl", "pt-BR", "pt-PT", "ro",
-    "ru", "sk", "sv", "th", "tr", "uk", "vi", "zh-CN", "zh-TW"
+  "publishedLanguages": [
+    "en"
   ],
-  "publishedLanguages": ["en"],
-  "stage": "primary-language-feature-development",
-  "sourceCopyVersion": "2026-12-11-recognition-quality",
-  "translationReview": "pending-primary-language-stabilization",
-  "reviewMethod": "AI translation followed by separate AI review for each locale"
+  "scope": "Web UI follows the site release configuration. Additional translations remain unpublished drafts. Document recognition is independent and uses lib/languages.json."
 }

@@ -1,3 +1,4 @@
+import { converterContent, type Locale } from './ui-strings';
 // Build-time content loader — the SERVER-ONLY half of the content data plane.
 //
 // `next build` with output: "export" renders every page in Node, so reading
@@ -16,6 +17,7 @@ import { normalizeRoutePath } from "./site-config";
 import { contentFromRoute, sanitizePageContent, type PageContent } from "./content";
 
 export async function loadPageContent(key: string, route?: Route): Promise<PageContent> {
+  if (key === 'home' || key.startsWith('converter/')) return converterContent((key.split('/')[1] || 'en') as Locale);
   const candidates = [key, normalizeRoutePath(route?.path ?? "/").slice(1) || "home"];
   for (const candidate of candidates) {
     if (!candidate) continue;

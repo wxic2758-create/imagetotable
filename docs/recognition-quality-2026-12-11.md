@@ -55,4 +55,4 @@ For the second request, a temporary diagnostic around `env.AI.run` captured `Inf
 
 **Release decision:** keep vision AI disabled. The temporary server was stopped, no additional inference requests were issued, and the validated local recognition path remains available. A controlled test through another supported access path or a different provider is needed before enabling cloud recognition.
 
-The primary language remains English while the 36 target UI languages in `lib/localization-plan.json` await stable source copy. The OCR language scope is a separate capability.
+The published website language is English. The OCR language scope is a separate capability.

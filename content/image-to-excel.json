@@ -1,0 +1,105 @@
+{
+  "title": "Image to Excel with leading zeros | Imagetotable",
+  "description": "Choose a screenshot, select the document language and convert it. Check codes against the image, then download XLSX to keep each cell as text.",
+  "h1": "How to convert a screenshot to Excel without losing leading zeros",
+  "heroText": "Choose a screenshot, select the document language and convert it. Check codes against the image, then download XLSX to keep each cell as text.",
+  "ctas": [
+    {
+      "label": "Try the sample",
+      "href": "/#sample-inventory",
+      "primary": true
+    },
+    {
+      "label": "Choose your own file",
+      "href": "/#converter"
+    },
+    {
+      "label": "Open sample PNG",
+      "href": "/samples/inventory.png"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sample",
+      "title": "Watch what happens to 0042",
+      "body": "In this inventory screenshot, the second item has eight units on order and no recorded delivery. Changing the blank to zero would turn missing information into a claim that nothing arrived.",
+      "image": {
+        "src": "/samples/inventory.png",
+        "alt": "Stock table with three product codes and an empty Received cell for the mounting bracket"
+      }
+    },
+    {
+      "id": "result",
+      "title": "Expected result",
+      "body": "Run the example in your own browser and compare the cells below. This is a synthetic example, so it only tests this layout.",
+      "table": {
+        "columns": [
+          "Code",
+          "Item",
+          "Ordered",
+          "Received"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "0042",
+              "Cable kit",
+              "12",
+              "12"
+            ]
+          },
+          {
+            "cells": [
+              "0187",
+              "Mounting bracket",
+              "08",
+              ""
+            ]
+          },
+          {
+            "cells": [
+              "0315",
+              "Adapter",
+              "24",
+              "21"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "method",
+      "title": "How to check your own file",
+      "body": "",
+      "steps": [
+        {
+          "title": "Check the code",
+          "body": "Select A2. The source marker should surround 0042. If recognition missed a digit, type it back in the cell."
+        },
+        {
+          "title": "Check the gap",
+          "body": "Select D3. The original shows an empty space. Verify that 08 is still in C3. You can return to a flagged value with Next check."
+        },
+        {
+          "title": "Choose the format",
+          "body": "XLSX stores codes as text. CSV stores characters but skips type information. If your spreadsheet guesses column types, import the Code column as text."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I paste directly into Excel?",
+      "answer": "Yes. Copy table places tab-separated cells on the clipboard. Format the destination code column as text first. Microsoft also documents [Data from Picture](https://support.microsoft.com/en-us/excel/insert-data-from-picture) for Excel users."
+    }
+  ],
+  "schema": {
+    "@type": "Article",
+    "headline": "How to convert a screenshot to Excel without losing leading zeros",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "url": "https://site.example/image-to-excel/",
+    "description": "Choose a screenshot, select the document language and convert it. Check codes against the image, then download XLSX to keep each cell as text.",
+    "inLanguage": "en"
+  }
+}

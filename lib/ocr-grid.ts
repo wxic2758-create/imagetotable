@@ -1,6 +1,7 @@
+import { joinCell, lineText } from './ocr-language.ts';
 import type { Word } from 'tesseract.js';
 
-export type ReviewCell = { text: string; x: number; y: number; w: number; h: number };
+export type ReviewCell = { text: string; weak?: boolean; x: number; y: number; w: number; h: number };
 export type TableColumns = { boundaries: number[]; top: number; bottom: number; rowBoundaries?: number[] };
 type Box = { x0: number; y0: number; x1: number; y1: number };
 type PositionedCell = ReviewCell & { center: number };
@@ -111,7 +112,8 @@ function borderedRow(lines: Word[][], width: number, height: number, boundaries:
     const x0 = Math.min(...words.map(word => word.bbox.x0));
     const y0 = Math.min(...words.map(word => word.bbox.y0));
     return {
-      text: cellLines.map(line => line.map(word => word.text.trim()).join(' ')).join('\n'),
+      ...(words.some(word => word.confidence < 65) && { weak: true }),
+      text: cellLines.map(lineText).join('\n'),
       x: x0 / width, y: y0 / height,
       w: (Math.max(...words.map(word => word.bbox.x1)) - x0) / width,
       h: (Math.max(...words.map(word => word.bbox.y1)) - y0) / height,
@@ -278,7 +280,8 @@ export function buildReviewGrid(words: Word[], imageWidth: number, imageHeight: 
       const charWidth = (box.x1 - box.x0) / Math.max(1, word.text.length);
       const mergeGap = Math.max((box.y1 - box.y0) * 0.68, charWidth * 1.4);
       if (last && gap >= 0 && gap < mergeGap) {
-        last.text += ` ${word.text.trim()}`;
+        if (word.confidence < 65) last.weak = true;
+        last.text = joinCell(last.text, word.text.trim(), gap, box.y1-box.y0);
         last.w = box.x1 / imageWidth - last.x;
         const bottom = Math.max(last.y + last.h, box.y1 / imageHeight);
         last.y = Math.min(last.y, box.y0 / imageHeight);
@@ -287,7 +290,7 @@ export function buildReviewGrid(words: Word[], imageWidth: number, imageHeight: 
       } else {
         const x = box.x0 / imageWidth;
         const w = (box.x1 - box.x0) / imageWidth;
-        row.push({ text: word.text.trim(), x, y: box.y0 / imageHeight, w, h: (box.y1 - box.y0) / imageHeight, center: x + w / 2 });
+        row.push({ ...(word.confidence < 65 && { weak: true }), text: word.text.trim(), x, y: box.y0 / imageHeight, w, h: (box.y1 - box.y0) / imageHeight, center: x + w / 2 });
       }
     }
     return row;
@@ -306,12 +309,13 @@ export function buildReviewGrid(words: Word[], imageWidth: number, imageHeight: 
       if (existing.text) {
         const right = Math.max(existing.x + existing.w, cell.x + cell.w);
         const bottom = Math.max(existing.y + existing.h, cell.y + cell.h);
-        existing.text += ` ${cell.text}`;
+        if (cell.weak) existing.weak = true;
+        existing.text = joinCell(existing.text, cell.text, (cell.x-existing.x-existing.w)*imageWidth, cell.h*imageHeight);
         existing.x = Math.min(existing.x, cell.x);
         existing.y = Math.min(existing.y, cell.y);
         existing.w = right - existing.x;
         existing.h = bottom - existing.y;
-      } else aligned[best] = { text: cell.text, x: cell.x, y: cell.y, w: cell.w, h: cell.h };
+      } else aligned[best] = { ...(cell.weak && { weak: true }), text: cell.text, x: cell.x, y: cell.y, w: cell.w, h: cell.h };
     });
     return aligned;
   });

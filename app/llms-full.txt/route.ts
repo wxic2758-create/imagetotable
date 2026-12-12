@@ -22,7 +22,15 @@ export async function GET(): Promise<Response> {
       if (inline(section.body)) lines.push(inline(section.body), "");
       for (const item of section.items ?? []) lines.push(`- ${inline(item.title)}${inline(item.body) ? `: ${inline(item.body)}` : ""}`);
       for (const step of section.steps ?? []) lines.push(`- ${inline(step.title)}${inline(step.body) ? `: ${inline(step.body)}` : ""}`);
+      if (section.table) {
+        const line = (cells: string[]) => '| ' + cells.map(cell => inline(cell).replaceAll('|', '\\|')).join(' | ') + ' |';
+        lines.push(line(section.table.columns), line(section.table.columns.map(()=>'---')),
+          ...section.table.rows.map(row => line(row.cells)), '');
+      }
       if ((section.items ?? []).length || (section.steps ?? []).length) lines.push("");
+    }
+    for (const cta of content.ctas ?? []) {
+      if (cta.href.startsWith('/')) lines.push(`[${inline(cta.label)}](${new URL(cta.href, absoluteSiteUrl(route.path)).href})`, '');
     }
     if ((content.faq ?? []).length) {
       lines.push(siteConfig.language?.toLowerCase().startsWith("zh") ? "## 常见问题" : "## FAQ", "");

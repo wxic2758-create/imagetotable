@@ -1,6 +1,6 @@
 {
-  "title": "Imagetotable — Convert an image to an editable table",
-  "description": "Turn a table screenshot into editable cells. Check them against the original and download CSV or XLSX without signing in.",
+  "title": "Free Image to Table Converter – Excel & CSV | Imagetotable",
+  "description": "Convert images and PDFs to Excel or CSV in your browser. Read 33 document languages, check cells against the original and keep leading zeros. No sign-up.",
   "brandName": "Imagetotable",
   "domain": "imagetotableai.com",
   "language": "en",
@@ -9,8 +9,8 @@
     {
       "path": "/",
       "contentKey": "home",
-      "title": "Imagetotable | Free Image to Table Converter",
-      "description": "Use Imagetotable to turn a table screenshot into editable cells for free. Review the grid against the original and download CSV or XLSX.",
+      "title": "Free Image to Table Converter – Excel & CSV | Imagetotable",
+      "description": "Convert images and PDFs to Excel or CSV in your browser. Read 33 document languages, check cells against the original and keep leading zeros. No sign-up.",
       "index": true,
       "canonical": "/",
       "navLabel": "Image to Table",
@@ -42,7 +42,7 @@
       "copyContractRef": "copy:d53110f480b3509d00163cf951d1a9c1a7a57dc3b5c61645d13f6f85a80be2ec",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/pricing/",
@@ -71,7 +71,7 @@
       "copyContractRef": "copy:91042117df04ca7cbde0304c3b8d415cd31f3003fc86b09df5a1ee9c89430c61",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/privacy/",
@@ -99,7 +99,7 @@
       "copyContractRef": "copy:4a243f981df66e635a91d25f348aed511cd5a81b4a80f328abe2f5d2df554e29",
       "verdict": "not_applicable",
       "publicExposure": true,
-      "lastModified": "2026-12-07"
+      "lastModified": "2026-12-11"
     },
     {
       "path": "/terms/",
@@ -155,6 +155,50 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-07"
+    },
+    {
+      "path": "/image-to-excel/",
+      "title": "Image to Excel with leading zeros | Imagetotable",
+      "description": "Choose a screenshot, select the document language and convert it. Check codes against the image, then download XLSX to keep each cell as text.",
+      "contentKey": "image-to-excel",
+      "index": true,
+      "canonical": "/image-to-excel/",
+      "navLabel": "Image to Excel with leading zeros",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/receipt-to-excel/",
+      "title": "Receipt to Excel by field name | Imagetotable",
+      "description": "Select Extract specific fields and enter the printed labels separated by commas. Local recognition looks for the label at the start of a line and reads the value beside it.",
+      "contentKey": "receipt-to-excel",
+      "index": true,
+      "canonical": "/receipt-to-excel/",
+      "navLabel": "Receipt to Excel by field name",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/pdf-to-table/",
+      "title": "PDF page to editable table | Imagetotable",
+      "description": "Choose the PDF and select a page. Imagetotable uses positioned text when the page has a usable text layer and switches to optical character recognition (OCR) for scans.",
+      "contentKey": "pdf-to-table",
+      "index": true,
+      "canonical": "/pdf-to-table/",
+      "navLabel": "PDF page to editable table",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/table-ocr-languages/",
+      "title": "Table OCR in 33 Languages | Imagetotable",
+      "description": "Read a table in Chinese, Arabic, Spanish or 30 other languages in your browser. Try a Chinese price list and compare the extracted cells before exporting to Excel.",
+      "contentKey": "table-ocr-languages",
+      "index": true,
+      "canonical": "/table-ocr-languages/",
+      "navLabel": "Table OCR in 33 languages",
+      "routeArchetype": "article_guide",
+      "lastModified": "2026-12-11"
     }
   ],
   "nav": [
@@ -170,11 +214,11 @@
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#f3b9c8",
+    "background": "#f7faff",
     "surface": "#ffffff",
-    "text": "#281723",
-    "accent": "#a80e46",
-    "font": "system-ui, sans-serif"
+    "text": "#111d37",
+    "accent": "#245cf5",
+    "font": "'Inter Variable', system-ui, sans-serif"
   },
   "visual": {
     "sectionSequence": [],
@@ -190,18 +234,18 @@
     "contentMeasure": 72,
     "maxWidth": 1248,
     "colors": {
-      "background": "#f3b9c8",
+      "background": "#f7faff",
       "surface": "#ffffff",
-      "text": "#281723",
-      "accent": "#a80e46",
-      "secondary": "#f6eaf0",
+      "text": "#111d37",
+      "accent": "#245cf5",
+      "secondary": "#eaf1ff",
       "gradient": {
         "angle": 150,
-        "from": "#eaa4b8",
-        "to": "#dd86a1"
+        "from": "#f7faff",
+        "to": "#edf3ff"
       },
-      "font": "'Public Sans', Arial, sans-serif",
-      "headingFont": "'Schibsted Grotesk', Arial, sans-serif"
+      "font": "'Inter Variable', system-ui, sans-serif",
+      "headingFont": "'Inter Variable', system-ui, sans-serif"
     },
     "variantDefaults": {},
     "aestheticDirection": "",
@@ -527,7 +571,7 @@
       ],
       "execution": "client",
       "privacy": "in-browser",
-      "privacyNote": "Self-hosted pinned Tesseract.js worker, core and fast English model. No file bytes, filenames or cell values leave the tab."
+      "privacyNote": "Self-hosted pinned Tesseract.js worker, core and on-demand document language models. No file bytes, filenames or cell values leave the tab."
     }
   ],
   "runtimeRequirements": {
@@ -601,7 +645,7 @@
       "fallbackQuery": null
     }
   ],
-  "recipeCss": ":root{--background:#F3B9C8;--surface:#FFFFFF;--text:#281723;--accent:#A80E46;--secondary:#F6EAF0;--gap:64px}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--background);font:18px/1.55 'Public Sans',Arial,sans-serif}h1,h2,h3,.lead{text-wrap:balance}h1,h2{font-family:'Schibsted Grotesk',Arial,sans-serif;letter-spacing:-.045em;line-height:1.02}h1{font-size:clamp(40px,6vw,80px)}p,li,figcaption{text-wrap:pretty}p{max-width:72ch}.container{width:min(1248px,calc(100% - 32px));margin-inline:auto}button,select,input,textarea{font:inherit}button{min-height:48px;border:0;border-radius:6px;background:var(--accent);color:white;padding:8px 24px}button:hover{background:#860C38}button:active{background:#600725}button:disabled,button[aria-disabled=true]{background:#DFB4C3;color:#513944}:focus-visible{outline:3px solid var(--text);outline-offset:4px}a{color:inherit;text-underline-offset:.18em}table{font-variant-numeric:tabular-nums;border-collapse:collapse}.tool{background:var(--surface);border-radius:16px;padding:24px}.drag-over{outline:4px solid var(--accent)}@media(prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
+  "recipeCss": ":root{--background:#f7faff;--surface:white;--text:#111d37;--accent:#245cf5;--secondary:#eaf1ff}*{box-sizing:border-box}body{margin:0;color:var(--text);background:var(--background);font:16px/1.55 'Inter Variable',system-ui,sans-serif}h1,h2,h3{text-wrap:balance}p{text-wrap:pretty}button,select,input,textarea{font:inherit}button,summary,select{cursor:pointer}button:disabled{cursor:default;opacity:.55}:focus-visible{outline:3px solid #2156ed;outline-offset:4px}a{color:inherit;text-underline-offset:.18em}table{font-variant-numeric:tabular-nums;border-collapse:collapse}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
     "executableCapabilityIds": [
@@ -611,11 +655,8 @@
     "billingE2E": false,
     "backendMode": "WORKER_REQUIRED"
   },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;700&display=swap"
-  ],
-  "ogImage": "/images/home-hero.png",
+  "fontLinks": [],
+  "ogImage": "/brand/share.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
     {
@@ -661,6 +702,11 @@
   "attribution": false,
   "analyticsTags": {
     "ga4": "G-CWB1XYGECB",
-    "clarity": "zq563ht862"
+    "clarity": "zq563ht862",
+    "cloudflare": "01fcbad6f53345d1934ac2096159f011",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "imagetotableai.com"
+    }
   }
 }
