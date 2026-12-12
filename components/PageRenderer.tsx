@@ -259,14 +259,14 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     .filter((value) => value !== ogLocale))];
   // Locale pages get the primary nav projected into their language; nothing
   // else about the composition contract changes per locale.
-  const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
+  const renderConfig = locale ? { ...config, language: pageLanguage, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
   const preview = isPreviewDeployment();
   const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
   // No analytics, ads, sign-in or checkout script, preview notice or skip
   // link is stamped here (owner 2026-11-20): the site's own code adds each
   // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
   // and QA measures the outcome.
-  const NativeInterior = nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path];
+  const NativeInterior = locale && route.contentKey.startsWith("converter/") ? nativeRoutes["/"] : nativeRoutes[normalizeRoutePath(route.path)] ?? nativeRoutes[route.path];
   if (route.coverageMode !== "redirect" && !NativeInterior) {
     throw new Error(`native_route_missing:${route.path}`);
   }
@@ -312,7 +312,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // WebSite) renders exactly once, on the home route; every inner page carries
   // a two-level breadcrumb back to it. All fields come from config/content —
   // the template invents nothing site-specific.
-  const isHome = normalizeRoutePath(route.path) === "/";
+  const isHome = normalizeRoutePath(route.path) === "/" || route.contentKey.startsWith("converter/");
   const homeUrl = absoluteSiteUrl("/");
   const organizationSchema = isHome ? {
     "@context": "https://schema.org",
@@ -326,7 +326,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     "@context": "https://schema.org",
     "@type": "WebSite",
     "@id": `${homeUrl}#website`,
-    name: config.title || config.brandName,
+    name: config.brandName,
     description: config.description,
     url: homeUrl,
     publisher: { "@id": `${homeUrl}#organization` },
@@ -374,7 +374,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
   return (
-    <html lang={pageLanguage}>
+    <html lang={pageLanguage} dir={["ar","he"].includes(pageLanguage) ? "rtl" : "ltr"}>
       <head>
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
@@ -382,7 +382,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         <meta name="shipsite-version" content={deployedVersionId} />
         <link rel="canonical" href={canonical} />
         {alternates.map((alt) => <link key={alt.hrefLang} rel="alternate" hrefLang={alt.hrefLang} href={alt.href} />)}
-        <meta name="robots" content={preview ? "noindex, nofollow" : route.index ? "index, follow" : "noindex, follow"} />
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
         <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <link rel="manifest" href="/site.webmanifest" />

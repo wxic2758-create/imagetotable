@@ -1,0 +1,7 @@
+{
+  "sourceLanguage": "en",
+  "publishedLanguages": [
+    "en"
+  ],
+  "scope": "Web UI follows the site release configuration. Additional translations remain unpublished drafts. Document recognition is independent and uses lib/languages.json."
+}

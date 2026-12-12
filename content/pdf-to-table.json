@@ -1,0 +1,109 @@
+{
+  "title": "PDF page to editable table | Imagetotable",
+  "description": "Choose the PDF and select a page. Imagetotable uses positioned text when the page has a usable text layer and switches to optical character recognition (OCR) for scans.",
+  "h1": "Convert a PDF page to a table in your browser",
+  "heroText": "Choose the PDF and select a page. Imagetotable uses positioned text when the page has a usable text layer and switches to optical character recognition (OCR) for scans.",
+  "ctas": [
+    {
+      "label": "Try the sample",
+      "href": "/#sample-sales",
+      "primary": true
+    },
+    {
+      "label": "Choose your own file",
+      "href": "/#converter"
+    },
+    {
+      "label": "Open sample PDF",
+      "href": "/samples/sales.pdf"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sample",
+      "title": "A digital sales report",
+      "body": "The PDF has four regional rows under three monthly headings. The original contains text and vector rules. The 20 cell positions can be read from this document without running an image recognizer."
+    },
+    {
+      "id": "result",
+      "title": "Expected result",
+      "body": "Run the example in your own browser and compare the cells below. This is a synthetic example, so it only tests this layout.",
+      "table": {
+        "columns": [
+          "Region",
+          "Jan",
+          "Feb",
+          "Mar"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "North",
+              "1040",
+              "1350",
+              "1420"
+            ]
+          },
+          {
+            "cells": [
+              "South",
+              "1510",
+              "1820",
+              "1640"
+            ]
+          },
+          {
+            "cells": [
+              "East",
+              "1200",
+              "1420",
+              "1650"
+            ]
+          },
+          {
+            "cells": [
+              "West",
+              "1960",
+              "1630",
+              "1750"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "method",
+      "title": "How to check your own file",
+      "body": "",
+      "steps": [
+        {
+          "title": "Choose one page",
+          "body": "If a PDF contains several tables on one page, crop a screenshot of the one you need and keep the header visible."
+        },
+        {
+          "title": "Compare the columns",
+          "body": "Check the first and last numbers in each row. In this example, the February value for East is 1420. The same number also appears in March for North."
+        },
+        {
+          "title": "Export each result",
+          "body": "Save the current result before switching pages. Choose XLSX for a workbook or JSON for an array of rows."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why does a PDF with selectable text sometimes use OCR?",
+      "answer": "A scan with a selectable footer can hide most of its data from a text-only reader. Mixed image pages, hidden text layers and unsupported text positions trigger a visual read of the rendered page."
+    }
+  ],
+  "schema": {
+    "@type": "Article",
+    "headline": "Convert a PDF page to a table in your browser",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "url": "https://site.example/pdf-to-table/",
+    "description": "Choose the PDF and select a page. Imagetotable uses positioned text when the page has a usable text layer and switches to optical character recognition (OCR) for scans.",
+    "inLanguage": "en"
+  }
+}

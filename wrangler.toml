@@ -32,6 +32,7 @@ database_name = "imagetotable-cd1ebf91-production"
 database_id = "a595e2ef-6037-44c6-b40e-21df64cbfcb0"
 
 [env.preview]
+routes = []
 name = "shipsite-site-prj-cd1ebf91-0b0-imagetotable-preview"
 workers_dev = true
 

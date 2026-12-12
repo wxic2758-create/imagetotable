@@ -2,7 +2,7 @@
   "title": "Imagetotable Pricing | Free and Batch Plans",
   "description": "Choose a plan for occasional screenshots, weekly batches, or recurring workbooks with one sheet per source.",
   "h1": "Imagetotable Pricing",
-  "heroText": "For occasional screenshots, weekly batches, or regular reports that need a workbook organized by source.",
+  "heroText": "Choose multiple files for free and review one image or PDF page at a time. Combined batch exports are planned.",
   "ctas": [
     {
       "label": "Convert one image free",
@@ -14,15 +14,15 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "One image is free. Batch plans are coming soon.",
+      "body": "Unlimited local conversions. Paid plans are not available for purchase yet.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. One screenshot at a time, no daily cap. Review against the source and download CSV or XLSX without an account."
+          "body": "$0. Check cells against the original, copy the table or download XLSX, CSV, JSON or Markdown. No account needed."
         },
         {
           "title": "Batch",
-          "body": "$4 for your first month as a new customer, then $6/month. Review a queue in one place. Up to 20 images per batch and 300 images per month."
+          "body": "$4 for your first month as a new customer, then $6/month. Download a whole batch together. Up to 20 images per batch and 300 images per month."
         },
         {
           "title": "Batch",
@@ -77,7 +77,7 @@
     {
       "id": "trust",
       "title": "File privacy",
-      "body": "[Screenshots stay on your device](/privacy/)."
+      "body": "[Local recognition keeps screenshots on your device](/privacy/)."
     }
   ],
   "faq": [

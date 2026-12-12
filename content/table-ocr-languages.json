@@ -1,0 +1,99 @@
+{
+  "title": "Table OCR in 33 Languages | Imagetotable",
+  "description": "Read a table in Chinese, Arabic, Spanish or 30 other languages in your browser. Try a Chinese price list and compare the extracted cells before exporting to Excel.",
+  "h1": "How to read tables in 33 languages",
+  "heroText": "Read a table in Chinese, Arabic, Spanish or 30 other languages in your browser. Try a Chinese price list and compare the extracted cells before exporting to Excel.",
+  "ctas": [
+    {
+      "label": "Try the Chinese sample",
+      "href": "/#sample-cities",
+      "primary": true
+    },
+    {
+      "label": "Convert your file",
+      "href": "/#converter"
+    },
+    {
+      "label": "Open the sample PNG",
+      "href": "/samples/cities.png"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sample",
+      "title": "From a Chinese price list to Excel",
+      "body": "Choose Simplified Chinese for this printed table. The first column lists cities and the second lists prices. The converter keeps the original script. It does not translate the values.",
+      "image": {
+        "src": "/samples/cities.png",
+        "alt": "Chinese price list showing Beijing at 120 and Shanghai at 350"
+      }
+    },
+    {
+      "id": "result",
+      "title": "Check the six cells",
+      "body": "Select A3 to see the original characters for Shanghai. A blank space between 上 and 海 would change an exact spreadsheet match. Download XLSX to preserve the text.",
+      "table": {
+        "columns": [
+          "城市",
+          "价格"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "北京",
+              "120"
+            ]
+          },
+          {
+            "cells": [
+              "上海",
+              "350"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "languages",
+      "title": "Which document languages are supported?",
+      "body": "Arabic, Catalan, Simplified Chinese, Traditional Chinese, Croatian, Czech, Danish, Dutch, English, Finnish, French, German, Greek, Hebrew, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Malay, Norwegian, Polish, Portuguese, Romanian, Russian, Slovak, Spanish, Swedish, Thai, Turkish, Ukrainian and Vietnamese."
+    },
+    {
+      "id": "method",
+      "title": "Reading a multilingual document",
+      "body": "For a scanned invoice, choose the main printed language. If the invoice includes English labels, select Also read English text. English is included automatically with Hindi and Hebrew. Only the required language files load on your device.",
+      "items": [
+        {
+          "title": "Check the script",
+          "body": "Use Simplified Chinese for 价格 and Traditional Chinese for 價格. The English website can read either script."
+        },
+        {
+          "title": "Review numbers",
+          "body": "Zoom in on totals, decimal separators and product IDs. Select a value in the image to find the corresponding table cell."
+        },
+        {
+          "title": "Verify the order",
+          "body": "For Arabic and Hebrew, compare the columns with the original from edge to edge. Check names and numbers in mixed-direction cells before exporting."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a PDF need OCR?",
+      "answer": "Only when a reliable text layer is unavailable. For scans and mixed pages, choose the language of the printed text."
+    },
+    {
+      "question": "Does OCR work equally well on every document?",
+      "answer": "No. A clean printed grid is easier to recognize than handwriting or a tilted photo. The six-cell example illustrates one layout. Review accents, small text and merged cells."
+    }
+  ],
+  "schema": {
+    "@type": "Article",
+    "headline": "How to read tables in 33 languages",
+    "url": "https://site.example/table-ocr-languages/",
+    "dateModified": "2026-12-11",
+    "description": "Read a table in Chinese, Arabic, Spanish or 30 other languages in your browser. Try a Chinese price list and compare the extracted cells before exporting to Excel.",
+    "inLanguage": "en"
+  }
+}

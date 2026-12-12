@@ -8,7 +8,7 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-11 · 功能对标 imagetotable.ai，优先识别效果 — owner's words: “我不是让你参考他的设计风格，我是让你调研人家的功能实现效果。”“继续优化识别效果，参考他家的实现方案。” — why: 复杂表格结构、低清图像、PDF 与视觉模型的识别输出需要实测；保留原站风格。
 
 ## Never do
 _(none yet)_

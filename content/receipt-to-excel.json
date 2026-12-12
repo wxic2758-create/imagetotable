@@ -1,0 +1,89 @@
+{
+  "title": "Receipt to Excel by field name | Imagetotable",
+  "description": "Select Extract specific fields and enter the printed labels separated by commas. Local recognition looks for the label at the start of a line and reads the value beside it.",
+  "h1": "Extract dates, invoice numbers and totals from a receipt",
+  "heroText": "Select Extract specific fields and enter the printed labels separated by commas. Local recognition looks for the label at the start of a line and reads the value beside it.",
+  "ctas": [
+    {
+      "label": "Try the sample",
+      "href": "/#sample-receipt",
+      "primary": true
+    },
+    {
+      "label": "Choose your own file",
+      "href": "/#converter"
+    },
+    {
+      "label": "Open sample PNG",
+      "href": "/samples/receipt.png"
+    }
+  ],
+  "sections": [
+    {
+      "id": "sample",
+      "title": "One row for a receipt",
+      "body": "The example requests Invoice Number, Date, Customer and Total. Invoice No is a recognized alias. The two line items add up to $63.00. Compare that amount with the printed Total before exporting.",
+      "image": {
+        "src": "/samples/receipt.png",
+        "alt": "Harbor Supplies receipt with two purchases of $24.00 and $39.00 and a printed total of $63.00"
+      }
+    },
+    {
+      "id": "result",
+      "title": "Expected result",
+      "body": "Run the example in your own browser and compare the cells below. This is a synthetic example, so it only tests this layout.",
+      "table": {
+        "columns": [
+          "Invoice Number",
+          "Date",
+          "Customer",
+          "Total"
+        ],
+        "rows": [
+          {
+            "cells": [
+              "INV-0284",
+              "2026-12-10",
+              "Northwind Studio",
+              "$63.00"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "method",
+      "title": "How to check your own file",
+      "body": "",
+      "steps": [
+        {
+          "title": "Match the wording",
+          "body": "Use the labels printed on the receipt, up to 12 per run. Check that the language matches your document."
+        },
+        {
+          "title": "Check missing fields",
+          "body": "If a label has no match, the value stays blank. Read the original and fill it in if needed. A zero is a different value."
+        },
+        {
+          "title": "Reuse the fields",
+          "body": "Choose New file to use the same fields for another receipt in this tab. Close the current file to clear the labels."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I get the line items instead?",
+      "answer": "Open Settings and clear the field list. Run conversion again to rebuild the full grid. For best results, crop to the line items and their headings first."
+    }
+  ],
+  "schema": {
+    "@type": "Article",
+    "headline": "Extract dates, invoice numbers and totals from a receipt",
+    "datePublished": "2026-12-11",
+    "dateModified": "2026-12-11",
+    "url": "https://site.example/receipt-to-excel/",
+    "description": "Select Extract specific fields and enter the printed labels separated by commas. Local recognition looks for the label at the start of a line and reads the value beside it.",
+    "inLanguage": "en"
+  }
+}

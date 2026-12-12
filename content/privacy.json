@@ -8,12 +8,12 @@
     {
       "id": "task-data",
       "title": "Screenshots and files",
-      "body": "The [converter](/) processes screenshots and cells on your device for both single images and batches. Task data stays in memory until you reset, replace the task or leave; downloads stay wherever you save them."
+      "body": "Local recognition in the [converter](/) processes images, selected PDF pages, and extracted cells on your device. Selected files stay in memory while you work through them. Replacing the selection, closing the converter or leaving the page clears the files from the tool; downloads stay wherever you save them. If vision AI is available and you explicitly choose it, the selected page and requested column names are sent to Cloudflare Workers AI for extraction. Our site does not store the uploaded image or its contents. Local recognition remains available without sending your file."
     },
     {
       "id": "site-data",
       "title": "Usage and account data",
-      "body": "Usage statistics count actions in aggregate without identifiers or analytics cookies. Files, filenames, table contents and search parameters are not sent with those counts.",
+      "body": "We record page views, anonymous conversion attempts, export formats and sharing actions. Our own event records use a random conversion attempt ID, expire after 90 days and exclude filenames and table contents. We use Google Analytics, Plausible and Cloudflare Web Analytics to understand traffic. Google Analytics may use cookies. Microsoft Clarity session replay is disabled on the converter and contact form. When cloud AI is available, a daily hash derived from the network address limits requests per visitor.",
       "items": [
         {
           "title": "Security logs",
@@ -31,9 +31,9 @@
       "body": "Use the [contact form](/contact/) to request access, correction or deletion. We may keep transaction records where required for accounting, legal obligations or open disputes; see the [terms](/terms/) for billing requests."
     },
     {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "preferences",
+      "title": "Preferences and sharing",
+      "body": "Your browser can remember your document language and last download format. A shared link opens a built-in sample and does not contain your file, file name, field names or table values. The optional card includes a count of extracted cells. Copy table sends the table itself to your clipboard."
     }
   ],
   "schema": {

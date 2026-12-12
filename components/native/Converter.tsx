@@ -1,10 +1,1029 @@
 'use client';
-import {useRef,useState,useEffect} from 'react';
-import {report} from '../../lib/measurement';
-import type {Worker,Word} from 'tesseract.js';
-type Cell={text:string,x:number,y:number,w:number,h:number};
-export default function Converter(){const [file,F]=useState<File>(),[src,S]=useState(''),[grid,G]=useState<Cell[][]>([]),[focus,Q]=useState([0,0]),[editing,E]=useState<string|null>(null),[msg,M]=useState(''),[busy,B]=useState(false),[pct,P]=useState(0),[format,A]=useState('csv'); const img=useRef<HTMLImageElement>(null),worker=useRef<Worker|null>(null),token=useRef(0),attempt=useRef(''),starts=useRef(0);
-useEffect(()=>{if(!file){S('');return}const u=URL.createObjectURL(file);S(u);return ()=>URL.revokeObjectURL(u)},[file]);function cancel(){token.current++;void worker.current?.terminate();worker.current=null;B(false);M('Conversion canceled.')}
-async function run(){if(!file||!img.current)return;const id=++token.current;const attempt_id=attempt.current ||= crypto.randomUUID(),started=performance.now();report('task_start',{attempt_id,retry:starts.current++>0});G([]);B(true);P(2);M('Loading English recognition files');let w:Worker|undefined;try{const {createWorker,PSM}=await import('tesseract.js');const base=location.origin+'/runtime/ocr/';w=await createWorker('eng',1,{workerPath:base+'worker.min.js',langPath:base,corePath:base+'tesseract-core-lstm.wasm.js',logger:m=>{if(id===token.current&&m.status==='recognizing text'){M('Reading printed text');P(20+Math.round(m.progress*75))}}});if(id!==token.current)return;worker.current=w;await w.setParameters({tessedit_pageseg_mode:PSM.SPARSE_TEXT});await img.current.decode();const image=img.current,scale=Math.min(1,2400/Math.max(image.naturalWidth,image.naturalHeight)),cv=document.createElement('canvas');cv.width=image.naturalWidth*scale;cv.height=image.naturalHeight*scale;cv.getContext('2d')!.drawImage(image,0,0,cv.width,cv.height);const {data}=await w.recognize(cv,{}, {blocks:true});if(id!==token.current)return;M('Building the review grid');const words=(data.blocks||[]).flatMap(b=>b.paragraphs.flatMap(p=>p.lines.flatMap(l=>l.words))).filter(w=>w.text.trim()).sort((a,b)=>a.bbox.y0-b.bbox.y0);const lines:Word[][]=[];for(const word of words){const b=word.bbox;const line=lines.find(l=>l.some(a=>Math.min(a.bbox.y1,b.y1)-Math.max(a.bbox.y0,b.y0)>.5*Math.min(a.bbox.y1-a.bbox.y0,b.y1-b.y0)));if(line)line.push(word);else lines.push([word])}if(!lines.length)throw Error('No printed text found. Try a sharper crop.');const rows=lines.map(l=>l.sort((a,b)=>a.bbox.x0-b.bbox.x0).reduce<Cell[]>((out,a)=>{let b=a.bbox,x=b.x0/cv.width,y=b.y0/cv.height,last=out.at(-1);if(last&&(x-last.x-last.w)*cv.width<(b.y1-b.y0)*.85){last.text+=' '+a.text;last.w=b.x1/cv.width-last.x}else out.push({text:a.text,x,y,w:(b.x1-b.x0)/cv.width,h:(b.y1-b.y0)/cv.height});return out},[]));const anchors=rows.reduce((a,b)=>a.length>=b.length?a:b);G(rows.map(r=>{let cells=anchors.map(a=>({...a,y:r[0].y,text:''}));let prev=-1;r.forEach((c,i)=>{let idx=prev+1;for(let j=idx+1;j<=cells.length-r.length+i;j++)if(Math.abs(anchors[j].x-c.x)<Math.abs(anchors[idx].x-c.x))idx=j;cells[idx]=c;prev=idx});return cells}));Q([0,0]);M('Review your cells before downloading.');P(100);report('task_complete',{attempt_id});report('tool_job',{tool:'review-grid',status:'success',duration_ms:Math.round(performance.now()-started)})}catch(e){if(id===token.current){report('task_error',{attempt_id,reason:'recognition_failed'});report('tool_job',{tool:'review-grid',status:'error',duration_ms:Math.round(performance.now()-started)});M(e instanceof Error?e.message:'Could not read this image.')}}finally{if(w&&(!worker.current||worker.current===w))await w.terminate().catch(()=>{});if(id===token.current){worker.current=null;B(false)}}}
-async function download(){const x=await import('xlsx'), values=grid.map(row=>row.map(c=>c.text)),ws=x.utils.aoa_to_sheet(values),book=x.utils.book_new();x.utils.book_append_sheet(book,ws,'Reviewed table');x.writeFile(book,'reviewed-table.'+format,{bookType:format==='csv'?'csv':'xlsx'});report('export',{format,attempt_id:attempt.current})}const selected=grid[focus[0]]?.[focus[1]],coord=(r:number,c:number)=>String.fromCharCode(65+c)+(r+1);
-return <section id="converter" data-tool-id="review-grid" data-capability="review-grid" data-operation="tool-spec"><h2>Convert a screenshot</h2><label>Choose image <input data-tool-input="source" name="source" type="file" accept="image/png,image/jpeg" onChange={e=>{cancel();G([]);const f=e.target.files?.[0];F(f&&['image/png','image/jpeg'].includes(f.type)?f:undefined);M(f&&!['image/png','image/jpeg'].includes(f.type)?'Choose a PNG or JPEG image.':'')}}/></label> <button data-jtbd-action="convert" data-tool-primary disabled={!file||busy} onClick={run}>Convert screenshot</button>{busy&&<><button onClick={cancel}>Cancel</button><progress value={pct} max={100}/></>}<p role="status">{msg}</p><div className="work">{src&&<div className="source"><img ref={img} src={src} alt="Original table screenshot"/>{selected&&<i data-source-focus data-coordinate={coord(focus[0],focus[1])} style={{left:selected.x*100+'%',top:selected.y*100+'%',width:selected.w*100+'%',height:selected.h*100+'%'}}/>}</div>}{grid.length>0&&<div data-tool-output data-state="success"><select aria-label="Export format" value={format} onChange={e=>A(e.target.value)}><option value="csv">CSV</option><option value="xlsx">XLSX</option></select> <button onClick={download}>Download {format.toUpperCase()}</button><div className="scroll"><table><caption>Reviewed grid</caption><tbody>{grid.map((row,r)=><tr key={r}>{row.map((c,i)=><td key={i} className="review-cell" data-cell={editing===coord(r,i)?undefined:coord(r,i)} tabIndex={editing===coord(r,i)?-1:0} aria-label={`${coord(r,i)}: ${c.text}. Press Enter to edit.`} onFocus={()=>Q([r,i])} onClick={()=>E(coord(r,i))} onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key==='F2')){e.preventDefault();E(coord(r,i))}}}>{editing===coord(r,i)?<textarea autoFocus onBlur={()=>E(null)} className="grid-cell" rows={1} aria-label={coord(r,i)} data-cell={coord(r,i)} value={c.text} onChange={e=>{const text=e.currentTarget.value;G(previous=>previous.map((row,ri)=>ri===r?row.map((cell,ci)=>ci===i?{...cell,text}:cell):row))}} />:c.text}</td>)}</tr>)}</tbody></table></div></div>}</div></section>}
+
+import { useEffect, useRef, useState } from 'react';
+import type { Worker, Word } from 'tesseract.js';
+import {
+  ArrowRight,
+  Languages,
+  ChevronDown,
+  CircleAlert,
+  FileImage,
+  FileSpreadsheet,
+  Image as ImageIcon,
+  Infinity as Unlimited,
+  LockKeyhole,
+  ReceiptText,
+  Settings2,
+  ShieldCheck,
+  Upload,
+  UserRoundCheck,
+  X,
+  ZoomIn,
+  ZoomOut,
+} from 'lucide-react';
+import { report } from '../../lib/measurement';
+import { buildReviewGrid, detectTableColumns, type ReviewCell, type TableColumns } from '../../lib/ocr-grid';
+import { extractRequestedFields, parseRequestedFields } from '../../lib/ocr-fields';
+import { recognizePage, type Raster, type PageMode } from '../../lib/ocr-recognition';
+import { isVisionRows, locateVisionRows } from '../../lib/vision-review';
+import type { UiStrings, Locale } from '../../lib/ui-strings';
+import { coordinate, flag, samples, type Sample } from '../../lib/table-tools';
+import { modelConfig, modelFor } from '../../lib/ocr-language';
+import languages from '../../lib/languages.json';
+import Review from './Review';
+
+const types = ['image/png', 'image/jpeg', 'image/webp', 'application/pdf'];
+const models = new Map(Object.values(languages).map(([name, code]) => [code, name]));
+models.set('por', 'Português').set('fra', 'Français').set('spa', 'Español');
+const label = new Intl.DisplayNames(['en'], { type: 'language' });
+const choices = Array.from(models, ([code, native]) => {
+  const locale = Object.keys(languages).find((key) => languages[key as Locale][1] === code)!;
+  const english = label.of(
+    locale.startsWith('zh') ? (code === 'chi_sim' ? 'zh-Hans' : 'zh-Hant') : locale.split('-')[0],
+  )!;
+  return { code, english, name: english === native ? english : english + ' · ' + native };
+}).sort((a, b) => a.english.localeCompare(b.english, 'en'));
+const preset = 'Invoice Number, Date, Customer, Total';
+
+export default function Converter({ language, t }: { language: Locale; t: UiStrings }) {
+  const home = language === 'en' ? '/' : '/' + language + '/';
+  const [file, setFile] = useState<File>();
+  const [sourceUrl, setSourceUrl] = useState('');
+  const [pageCount, setPageCount] = useState(0);
+  const [pageNumber, setPageNumber] = useState(1);
+  const [fieldsInput, setFieldsInput] = useState('');
+  const [grid, setGrid] = useState<ReviewCell[][]>([]);
+  const [focusedCell, setFocusedCell] = useState<[number, number]>([0, 0]);
+  const [status, setStatus] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [progress, setProgress] = useState(0);
+  const [sample, setSample] = useState<Sample>();
+  const [drag, setDrag] = useState(false);
+  const [zoom, setZoom] = useState(false);
+  const [autoRun, setAutoRun] = useState(false);
+  const [dirty, setDirty] = useState(false);
+  const [ocr, setOcr] = useState(languages[language][1]);
+  const [mixed, setMixed] = useState(false);
+  const [queue, setQueue] = useState<File[]>([]);
+  const [fileIndex, setFileIndex] = useState(0);
+  const [shortcut, setShortcut] = useState('Ctrl');
+  const [loading, setLoading] = useState(false);
+  const [problem, setProblem] = useState('');
+  const preferredOcr = useRef(ocr);
+  const preferredMixed = useRef(false);
+  const originalCount = useRef(0);
+  const picker = useRef<HTMLInputElement>(null);
+  const tool = useRef<HTMLElement>(null);
+  const sourcePane = useRef<HTMLDivElement>(null);
+
+  const [visionAvailable, setVisionAvailable] = useState(false);
+  const [mode, setMode] = useState<'local' | 'vision'>('local');
+  const [visionResult, setVisionResult] = useState(false);
+  const [visionLocated, setVisionLocated] = useState(false);
+  const imageRef = useRef<HTMLImageElement>(null);
+  const workerRef = useRef<Worker | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const pdfWordsRef = useRef<Word[] | undefined>(undefined);
+  const localEvidenceRef = useRef<{
+    source: string;
+    words: Word[];
+    width: number;
+    height: number;
+    columns: TableColumns | null;
+  } | null>(null);
+  const objectUrlRef = useRef<string | null>(null);
+  const selectionToken = useRef(0);
+  const runToken = useRef(0);
+  const attemptRef = useRef('');
+  const startsRef = useRef(0);
+
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem('itt-ocr');
+      if (saved && models.has(saved)) setOcr((preferredOcr.current = saved));
+      setMixed((preferredMixed.current = localStorage.getItem('itt-mixed') === 'yes'));
+    } catch {
+      /* visitor disabled browser storage */
+    }
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) setShortcut('⌘');
+    const example = samples.find((name) => location.hash === '#sample-' + name);
+    if (!example) return;
+    const id = requestAnimationFrame(() => {
+      void loadSample(example);
+      history.replaceState(history.state, '', location.pathname + location.search);
+    });
+    return () => cancelAnimationFrame(id);
+  }, []);
+
+  useEffect(() => {
+    if (!dirty) return;
+    function beforeLeave(e: BeforeUnloadEvent) {
+      e.preventDefault();
+      e.returnValue = true;
+    }
+    window.addEventListener('beforeunload', beforeLeave);
+    return () => window.removeEventListener('beforeunload', beforeLeave);
+  }, [dirty]);
+
+  useEffect(() => {
+    if (!autoRun || !sourceUrl || !file) return;
+    setAutoRun(false);
+    void run();
+  }, [sourceUrl, file, autoRun]);
+
+  useEffect(() => {
+    const pane = sourcePane.current;
+    const marker = pane?.querySelector<HTMLElement>('[data-source-focus]');
+    if (!pane || !marker) return;
+    pane.scrollTo({
+      left: marker.offsetLeft + marker.offsetWidth / 2 - pane.clientWidth / 2,
+      top: marker.offsetTop + marker.offsetHeight / 2 - pane.clientHeight / 2,
+    });
+  }, [focusedCell, zoom]);
+
+  useEffect(
+    () => () => {
+      selectionToken.current += 1;
+      runToken.current += 1;
+      void workerRef.current?.terminate().catch(() => {});
+      abortRef.current?.abort();
+      if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+    },
+    [],
+  );
+
+  useEffect(() => {
+    if (process.env.NODE_ENV === 'development') return;
+    const controller = new AbortController();
+    fetch('/api/vision/config', { signal: controller.signal, cache: 'no-store' })
+      .then((response) => (response.ok ? response.json() : null))
+      .then((config) => {
+        if (config?.available === true) setVisionAvailable(true);
+      })
+      .catch(() => {});
+    return () => controller.abort();
+  }, []);
+
+  useEffect(() => {
+    function onPaste(event: ClipboardEvent) {
+      const target = event.target;
+      if (target instanceof HTMLElement && target.closest('input, textarea, [contenteditable="true"]'))
+        return;
+      const image = Array.from(event.clipboardData?.items ?? [])
+        .find((item) => types.includes(item.type) && item.type.startsWith('image/'))
+        ?.getAsFile();
+      if (!image) return;
+      event.preventDefault();
+      void selectFile(image);
+    }
+    window.addEventListener('paste', onPaste);
+    return () => window.removeEventListener('paste', onPaste);
+  });
+
+  async function pasteImage() {
+    try {
+      const items = await navigator.clipboard.read();
+      for (const item of items) {
+        const type = item.types.find((type) => types.includes(type) && type.startsWith('image/'));
+        if (!type) continue;
+        const data = await item.getType(type);
+        await selectFile(new File([data], 'clipboard.' + type.slice(6), { type }));
+        return;
+      }
+      setProblem(t.errorFormat);
+    } catch {
+      setProblem(t.failed);
+    }
+  }
+
+  function stop(message = '') {
+    runToken.current += 1;
+    const current = workerRef.current;
+    workerRef.current = null;
+    void current?.terminate().catch(() => {});
+    abortRef.current?.abort();
+    abortRef.current = null;
+    setBusy(false);
+    setStatus(message);
+  }
+
+  function releaseSource() {
+    if (objectUrlRef.current) URL.revokeObjectURL(objectUrlRef.current);
+    objectUrlRef.current = null;
+    setSourceUrl('');
+    pdfWordsRef.current = undefined;
+    localEvidenceRef.current = null;
+    setVisionResult(false);
+    setVisionLocated(false);
+  }
+
+  async function loadSample(name: Sample) {
+    const id = ++selectionToken.current;
+    setProblem('');
+    setLoading(true);
+    try {
+      const filename = name + (name === 'sales' ? '.pdf' : '.png');
+      const response = await fetch('/samples/' + filename);
+      if (!response.ok) throw new Error();
+      const data = await response.blob();
+      if (id !== selectionToken.current) return;
+      await selectFile(
+        new File([data], filename, { type: name === 'sales' ? 'application/pdf' : 'image/png' }),
+        name,
+      );
+    } catch {
+      if (id === selectionToken.current) {
+        setProblem(t.errorImage);
+        setLoading(false);
+      }
+    }
+  }
+
+  function canReplace() {
+    return !dirty || window.confirm(t.reset);
+  }
+
+  function chooseFiles(files: File[]) {
+    if (!files.length) return;
+    if (files.some((f) => !types.includes(f.type))) {
+      setProblem(t.errorFormat);
+      return;
+    }
+    void selectFile(files[0], undefined, 1, files);
+  }
+
+  async function selectFile(
+    next?: File,
+    example?: Sample,
+    page = 1,
+    batch: File[] = [],
+    index = 0,
+    convert = false,
+  ) {
+    if (next && !types.includes(next.type)) {
+      setProblem(t.errorFormat);
+      return;
+    }
+    if (!canReplace()) return;
+    const selection = ++selectionToken.current;
+    stop();
+    setLoading(Boolean(next));
+    setProblem('');
+    if (next) {
+      try {
+        const result =
+          next.type === 'application/pdf'
+            ? await (await import('../../lib/pdf-preview')).renderPdfPage(next, page)
+            : null;
+        if (selection !== selectionToken.current) return;
+        const url = result?.imageUrl ?? URL.createObjectURL(next);
+        if (!result) {
+          const image = new Image();
+          image.src = url;
+          try {
+            await image.decode();
+          } catch {
+            URL.revokeObjectURL(url);
+            throw new Error();
+          }
+          if (selection !== selectionToken.current) {
+            URL.revokeObjectURL(url);
+            return;
+          }
+        }
+        releaseSource();
+        if (!result) objectUrlRef.current = url;
+        setSourceUrl(url);
+        pdfWordsRef.current = result?.words;
+        setPageCount(result?.pageCount ?? 0);
+        setPageNumber(page);
+      } catch {
+        if (selection === selectionToken.current) {
+          setLoading(false);
+          if (batch.length > 1 && index + 1 < batch.length) {
+            const rest = batch.filter((_, i) => i !== index);
+            await selectFile(rest[index], undefined, 1, rest, index);
+            if (selectionToken.current === selection + 1)
+              setProblem('Could not open ' + next.name + '. Skipped to the next file.');
+          } else setProblem(t.errorImage);
+        }
+        return;
+      }
+    } else releaseSource();
+    if (next !== file) {
+      setMode('local');
+      setOcr(example ? (example === 'cities' ? 'chi_sim' : 'eng') : index ? ocr : preferredOcr.current);
+      setMixed(example ? false : index ? mixed : preferredMixed.current);
+      setQueue(batch);
+      setFileIndex(index);
+      setFieldsInput(example === 'receipt' ? preset : next && file && !example && !sample ? fieldsInput : '');
+    }
+    setSample(example);
+    setFile(next);
+    setLoading(false);
+    setZoom(false);
+    setGrid([]);
+    setDirty(false);
+    setFocusedCell([0, 0]);
+    setProgress(0);
+    attemptRef.current = '';
+    startsRef.current = 0;
+    setAutoRun(!!example || convert);
+    requestAnimationFrame(() => {
+      if (next && tool.current && tool.current.getBoundingClientRect().top < 0)
+        tool.current.scrollIntoView({ block: 'start' });
+      if (!next) tool.current?.querySelector<HTMLButtonElement>('.upload')?.focus();
+    });
+  }
+
+  async function sourceCanvas(image: HTMLImageElement) {
+    await image.decode();
+    const scale = Math.min(1, 2400 / Math.max(image.naturalWidth, image.naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+    const context = canvas.getContext('2d', { willReadFrequently: true });
+    if (!context) throw new Error(t.errorImage);
+    context.fillStyle = '#fff';
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.drawImage(image, 0, 0, canvas.width, canvas.height);
+    return {
+      canvas,
+      raster: {
+        pixels: context.getImageData(0, 0, canvas.width, canvas.height).data,
+        width: canvas.width,
+        height: canvas.height,
+      },
+    };
+  }
+
+  async function readLocal(raster: Raster, source: string, id: number) {
+    const cache = localEvidenceRef.current;
+    if (cache?.source === source) return cache;
+    const columns = detectTableColumns(raster.pixels, raster.width, raster.height);
+    const nativeWords = pdfWordsRef.current;
+    if (nativeWords?.length) {
+      const evidence = { source, words: nativeWords, width: raster.width, height: raster.height, columns };
+      localEvidenceRef.current = evidence;
+      return evidence;
+    }
+    setStatus(t.loadingModel);
+    let worker: Worker | undefined;
+    let refining = false;
+    try {
+      const { createWorker, PSM } = await import('tesseract.js');
+      if (id !== runToken.current) throw new Error(t.cancel);
+      const base = `${location.origin}/runtime/ocr/`;
+      // The worker's initialization promise can stay pending on a failed language download.
+      worker = await new Promise<Worker>((resolve, reject) => {
+        let expired = false;
+        const timer = setTimeout(() => {
+          expired = true;
+          reject(new Error(t.errorOcr));
+        }, 90000);
+        const fail = (error: unknown) => {
+          clearTimeout(timer);
+          reject(error);
+        };
+        createWorker(
+          modelFor(ocr, mixed),
+          1,
+          {
+            errorHandler: fail,
+            workerPath: `${base}worker.min.js`,
+            langPath: base,
+            corePath: `${base}tesseract-core-lstm.wasm.js`,
+            logger: (message) => {
+              if (id === runToken.current && message.status === 'recognizing text') {
+                setStatus(refining ? t.refining : t.reading);
+                setProgress((previous) =>
+                  Math.max(
+                    previous,
+                    (refining ? 66 : 15) + Math.round(message.progress * (refining ? 29 : 50)),
+                  ),
+                );
+              }
+            },
+          },
+          modelConfig(ocr),
+        ).then((w) => {
+          clearTimeout(timer);
+          if (expired) void w.terminate();
+          else resolve(w);
+        }, fail);
+      });
+      if (id !== runToken.current) throw new Error(t.cancel);
+      workerRef.current = worker;
+      const read = async (image: Raster, pageMode: PageMode) => {
+        if (id !== runToken.current) throw new Error(t.cancel);
+        await worker!.setParameters({
+          tessedit_pageseg_mode: { auto: PSM.AUTO, block: PSM.SINGLE_BLOCK, sparse: PSM.SPARSE_TEXT }[
+            pageMode
+          ],
+        });
+        const canvas = document.createElement('canvas');
+        canvas.width = image.width;
+        canvas.height = image.height;
+        const context = canvas.getContext('2d');
+        if (!context) throw new Error(t.errorImage);
+        const data = context.createImageData(image.width, image.height);
+        data.data.set(image.pixels);
+        context.putImageData(data, 0, 0);
+        const { data: recognized } = await worker!.recognize(canvas, {}, { blocks: true });
+        return {
+          words: (recognized.blocks || []).flatMap((block) =>
+            block.paragraphs.flatMap((paragraph) => paragraph.lines.flatMap((line) => line.words)),
+          ),
+          confidence: recognized.confidence,
+        };
+      };
+      const recognized = await recognizePage(
+        raster,
+        columns,
+        read,
+        () => {
+          refining = true;
+          setStatus(t.refining);
+        },
+        () => id === runToken.current,
+      );
+      if (id !== runToken.current) throw new Error(t.cancel);
+      const evidence = {
+        source,
+        words: recognized.words,
+        width: raster.width,
+        height: raster.height,
+        columns,
+      };
+      localEvidenceRef.current = evidence;
+      return evidence;
+    } finally {
+      if (worker) await worker.terminate().catch(() => {});
+      if (workerRef.current === worker) workerRef.current = null;
+    }
+  }
+
+  function evidenceGrid(evidence: NonNullable<typeof localEvidenceRef.current>, fields: string[]) {
+    return fields.length
+      ? extractRequestedFields(evidence.words, fields, evidence.width, evidence.height)
+      : buildReviewGrid(evidence.words, evidence.width, evidence.height, evidence.columns);
+  }
+
+  async function run() {
+    if (!file || !imageRef.current || !sourceUrl || busy) return;
+    const id = ++runToken.current;
+    const attemptId = (attemptRef.current ||= crypto.randomUUID?.() ?? String(Date.now()));
+    const started = performance.now();
+    setProblem('');
+    report('task_start', {
+      mode: sample ? 'sample' : 'file',
+      attempt_id: attemptId,
+      retry: startsRef.current++ > 0,
+    });
+    setGrid([]);
+    setVisionResult(false);
+    setVisionLocated(false);
+    setBusy(true);
+    setProgress(2);
+    try {
+      const { canvas, raster } = await sourceCanvas(imageRef.current);
+      if (id !== runToken.current) return;
+      const fields = parseRequestedFields(fieldsInput);
+      let result: ReviewCell[][];
+      if (mode === 'vision' && visionAvailable) {
+        setStatus(t.reading);
+        setProgress(20);
+        const controller = new AbortController();
+        abortRef.current = controller;
+        let image = canvas.toDataURL('image/jpeg', 0.9);
+        if (image.length > 5_500_000) image = canvas.toDataURL('image/jpeg', 0.75);
+        if (image.length > 5_500_000) throw new Error(t.cloudError);
+        const response = await fetch('/api/vision/extract', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ image, fields }),
+          signal: controller.signal,
+        });
+        const body = await response.json().catch(() => null);
+        if (id !== runToken.current) return;
+        if (!response.ok || !isVisionRows(body?.rows)) throw new Error(t.cloudError);
+        const cached = localEvidenceRef.current;
+        const local = cached?.source === sourceUrl ? evidenceGrid(cached, fields) : [];
+        result = locateVisionRows(body.rows, local);
+        setVisionResult(true);
+        setVisionLocated(Boolean(local.length));
+        setStatus('');
+      } else {
+        const evidence = await readLocal(raster, sourceUrl, id);
+        if (id !== runToken.current) return;
+        setStatus(t.refining);
+        if (!evidence.words.length) throw new Error(t.errorOcr);
+        result = evidenceGrid(evidence, fields);
+        setStatus('');
+      }
+      if (!result.length) throw new Error(t.errorOcr);
+      originalCount.current = result
+        .slice(fields.length ? 1 : 0)
+        .flat()
+        .filter((cell) => cell.text.trim()).length;
+      if (fields.length && !originalCount.current) setProblem(t.empty);
+      setGrid(result);
+      const row = result.findIndex((row) => row.some((cell) => flag(cell)));
+      setFocusedCell(
+        row >= 0
+          ? [row, result[row].findIndex((cell) => flag(cell))]
+          : [fields.length && result.length > 1 ? 1 : 0, 0],
+      );
+      setProgress(100);
+      report('task_complete', { attempt_id: attemptId, mode: sample ? 'sample' : 'file' });
+      if (!sample) {
+        preferredOcr.current = ocr;
+        preferredMixed.current = mixed;
+        try {
+          localStorage.setItem('itt-ocr', ocr);
+          localStorage.setItem('itt-mixed', mixed ? 'yes' : 'no');
+        } catch {
+          /* optional */
+        }
+      }
+      report('tool_job', {
+        tool: 'review-grid',
+        status: 'success',
+        duration_ms: Math.round(performance.now() - started),
+      });
+    } catch (error) {
+      if (id === runToken.current) {
+        report('task_error', { attempt_id: attemptId, reason: 'recognition_failed' });
+        report('tool_job', {
+          tool: 'review-grid',
+          status: 'error',
+          duration_ms: Math.round(performance.now() - started),
+        });
+        setProblem(mode === 'vision' ? t.cloudError : t.errorOcr);
+      }
+    } finally {
+      if (id === runToken.current) {
+        abortRef.current = null;
+        setBusy(false);
+      }
+    }
+  }
+
+  async function locateVision() {
+    if (!visionResult || !imageRef.current || busy) return;
+    const id = ++runToken.current;
+    setBusy(true);
+    setProgress(2);
+    try {
+      const { raster } = await sourceCanvas(imageRef.current);
+      if (id !== runToken.current) return;
+      const evidence = await readLocal(raster, sourceUrl, id);
+      if (id !== runToken.current) return;
+      const local = evidenceGrid(evidence, parseRequestedFields(fieldsInput));
+      setGrid((previous) =>
+        locateVisionRows(
+          previous.map((row) => row.map((cell) => cell.text)),
+          local,
+        ),
+      );
+      setVisionLocated(true);
+      setStatus('');
+      setProgress(100);
+    } catch {
+      if (id === runToken.current) setProblem(t.errorOcr);
+    } finally {
+      if (id === runToken.current) setBusy(false);
+    }
+  }
+
+  const selected = grid[focusedCell[0]]?.[focusedCell[1]];
+  const selectedCoordinate = coordinate(...focusedCell);
+  const [lead, accent, tail] = t.headline.split('*');
+  const active = Boolean(file);
+  const reviewing = grid.length > 0;
+  const exampleIcons = {
+    inventory: FileSpreadsheet,
+    receipt: ReceiptText,
+    sales: FileImage,
+    cities: Languages,
+  };
+  const next = queue[fileIndex + 1];
+  const advance = (convert = false) => void selectFile(next, undefined, 1, queue, fileIndex + 1, convert);
+  const languageSelect = (
+    <select
+      aria-label={t.ocr}
+      value={ocr}
+      disabled={busy || loading}
+      onChange={(e) => {
+        setOcr(e.target.value);
+        if (!sample) preferredOcr.current = e.target.value;
+        localEvidenceRef.current = null;
+      }}
+    >
+      {choices.map(({ code, name }) => (
+        <option key={code} value={code}>
+          {name}
+        </option>
+      ))}
+    </select>
+  );
+  function openSettings() {
+    if (!canReplace()) return;
+    setGrid([]);
+    setDirty(false);
+    setProblem('');
+    setStatus('');
+  }
+  function locateCell(event: React.MouseEvent<HTMLDivElement>) {
+    const { left, top, width, height } = event.currentTarget.getBoundingClientRect();
+    const x = (event.clientX - left) / width,
+      y = (event.clientY - top) / height;
+    let nearest = 16;
+    let match: [number, number] | undefined;
+    grid.forEach((row, r) =>
+      row.forEach((cell, c) => {
+        if (cell.w <= 0 || cell.h <= 0) return;
+        const dx = Math.max(cell.x - x, x - cell.x - cell.w, 0) * width;
+        const dy = Math.max(cell.y - y, y - cell.y - cell.h, 0) * height;
+        const distance = Math.hypot(dx, dy);
+        if (distance < nearest) {
+          nearest = distance;
+          match = [r, c];
+        }
+      }),
+    );
+    if (match) {
+      setFocusedCell(match);
+      const el = tool.current?.querySelector<HTMLElement>(`[data-cell="${coordinate(...match)}"]`);
+      el?.focus({ preventScroll: true });
+      el?.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+    }
+  }
+  return (
+    <section
+      id="converter"
+      ref={tool}
+      className={active ? 'active' : ''}
+      data-tool-id="review-grid"
+      data-capability="review-grid"
+      data-operation="tool-spec"
+      data-clarity-mask="true"
+      onDragOver={(event) => {
+        if (Array.from(event.dataTransfer.types).includes('Files')) {
+          event.preventDefault();
+          setDrag(true);
+        }
+      }}
+      onDragLeave={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget as Node)) setDrag(false);
+      }}
+      onDrop={(event) => {
+        event.preventDefault();
+        setDrag(false);
+        chooseFiles(Array.from(event.dataTransfer.files));
+      }}
+    >
+      <div className="intro">
+        <h1>
+          {lead}
+          <span>
+            {accent}
+            <svg viewBox="0 0 170 14" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M2 11Q74 -4 167 6Q170 7 168 10Q91 5 5 14Z" fill="currentColor" />
+            </svg>
+          </span>
+          {tail}
+        </h1>
+        <p>{t.intro}</p>
+      </div>
+      <input
+        hidden
+        ref={picker}
+        aria-label={t.upload}
+        data-tool-input="source"
+        name="source"
+        type="file"
+        multiple
+        accept={types.join(',')}
+        onChange={(e) => {
+          const files = Array.from(e.target.files ?? []);
+          e.target.value = '';
+          chooseFiles(files);
+        }}
+      />
+      <div className={'toolCard' + (drag ? ' drag' : '')}>
+        {!active ? (
+          <>
+            <div className="drop" onClick={() => !loading && picker.current?.click()}>
+              <img
+                className="folder"
+                src="/brand/folder.svg"
+                alt=""
+                width="218"
+                height="128"
+                fetchPriority="high"
+              />
+              <h2>{t.drop}</h2>
+              <button
+                type="button"
+                className="paste"
+                onClick={(e) => {
+                  e.stopPropagation();
+                  void pasteImage();
+                }}
+              >
+                {t.paste}{' '}
+                <span dir="ltr">
+                  <kbd>{shortcut}</kbd>
+                  <kbd>V</kbd>
+                </span>
+              </button>
+              <div className="uploadRow">
+                <label className="quickLang" onClick={(e) => e.stopPropagation()}>
+                  <Languages />
+                  {languageSelect}
+                  <ChevronDown />
+                </label>
+                <button
+                  className="button primary upload"
+                  disabled={loading}
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    picker.current?.click();
+                  }}
+                >
+                  <Upload />
+                  {loading ? t.loading : t.upload}
+                </button>
+              </div>
+              <p className="formats" dir="ltr">
+                JPG <i /> PNG <i /> WebP <i /> PDF
+              </p>
+            </div>
+            <div className="trust">
+              <span>
+                <ShieldCheck />
+                {t.local}
+              </span>
+              <span>
+                <Unlimited />
+                {t.free}
+              </span>
+              <span>
+                <UserRoundCheck />
+                {t.guest}
+              </span>
+            </div>
+          </>
+        ) : (
+          <>
+            {sample && (
+              <div className="sampleNote">
+                <span>
+                  {t.example} · {models.get(ocr)}
+                </span>
+                {sample === 'inventory'
+                  ? 'Compare 0042 and the empty delivery cell with the original.'
+                  : sample === 'cities'
+                    ? 'Check 北京 and 上海 against the original.'
+                    : sample === 'receipt'
+                      ? 'Compare the four fields with the printed receipt.'
+                      : 'Compare all four regions with the PDF.'}
+              </div>
+            )}
+            <div className="fileBar">
+              <strong>
+                <FileImage />
+                {queue.length > 1 && (
+                  <small>
+                    {fileIndex + 1} / {queue.length}
+                  </small>
+                )}
+                <bdi>{sample ? t[sample] : file?.name}</bdi>
+              </strong>
+              {pageCount > 1 && (
+                <label>
+                  {t.page}
+                  <select
+                    disabled={busy || loading}
+                    value={pageNumber}
+                    onChange={(e) => void selectFile(file, sample, Number(e.target.value))}
+                  >
+                    {Array.from({ length: pageCount }, (_, i) => (
+                      <option key={i} value={i + 1}>
+                        {i + 1} / {pageCount}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {next && (
+                <button className="button" disabled={loading || busy} onClick={() => advance()}>
+                  {reviewing ? t.nextFile : t.skipFile}
+                  <ArrowRight />
+                </button>
+              )}
+              {reviewing && (
+                <button className="button" disabled={busy} onClick={openSettings}>
+                  <Settings2 />
+                  {t.settings}
+                </button>
+              )}
+              <button className="button" disabled={loading} onClick={() => picker.current?.click()}>
+                <Upload />
+                {sample ? t.tryFile : t.newFile}
+              </button>
+              <button className="iconButton" aria-label={t.close} onClick={() => void selectFile()}>
+                <X />
+              </button>
+            </div>
+            <div className="work">
+              <div className="preview">
+                <div className="paneTitle">
+                  <h2>
+                    <ImageIcon />
+                    {t.source}
+                  </h2>
+                  <button
+                    className="iconButton"
+                    aria-label={t.zoom}
+                    aria-pressed={zoom}
+                    onClick={() => setZoom(!zoom)}
+                  >
+                    {zoom ? <ZoomOut /> : <ZoomIn />}
+                  </button>
+                </div>
+                <div className="sourcePane" ref={sourcePane} dir="ltr">
+                  <div
+                    className={'source' + (zoom ? ' enlarged' : '') + (reviewing ? ' mapped' : '')}
+                    onClick={locateCell}
+                  >
+                    <img ref={imageRef} src={sourceUrl} alt={t.source} />
+                    {selected && selected.w > 0 && selected.h > 0 && (
+                      <i
+                        data-source-focus
+                        data-coordinate={selectedCoordinate}
+                        style={{
+                          left: selected.x * 100 + '%',
+                          top: selected.y * 100 + '%',
+                          width: selected.w * 100 + '%',
+                          height: selected.h * 100 + '%',
+                        }}
+                      />
+                    )}
+                  </div>
+                </div>
+              </div>
+              {reviewing ? (
+                <Review
+                  t={t}
+                  home={home}
+                  image={imageRef.current}
+                  onExport={() => setDirty(false)}
+                  onNext={next ? () => advance(true) : () => picker.current?.click()}
+                  queued={!!next}
+                  grid={grid}
+                  focus={focusedCell}
+                  setFocus={setFocusedCell}
+                  change={([r, c], text, weak = false) => {
+                    setDirty(true);
+                    setGrid((prev) =>
+                      prev.map((row, i) =>
+                        i !== r ? row : row.map((cell, j) => (j !== c ? cell : { ...cell, text, weak })),
+                      ),
+                    );
+                  }}
+                  attemptId={attemptRef.current}
+                  sample={sample}
+                  disabled={busy}
+                  initialCount={originalCount.current}
+                />
+              ) : (
+                <div className="settings">
+                  {mode === 'local' && (
+                    <>
+                      <label>
+                        {t.ocr}
+                        {languageSelect}
+                      </label>
+                      {ocr !== 'eng' &&
+                        (['heb', 'hin'].includes(ocr) ? (
+                          <p>{t.include}</p>
+                        ) : (
+                          <label className="cloud">
+                            <input
+                              type="checkbox"
+                              disabled={busy}
+                              checked={mixed}
+                              onChange={(e) => {
+                                setMixed(e.target.checked);
+                                localEvidenceRef.current = null;
+                              }}
+                            />
+                            {t.mixed}
+                          </label>
+                        ))}
+                    </>
+                  )}
+                  <details open={fieldsInput ? true : undefined}>
+                    <summary>
+                      {t.fields}
+                      <ChevronDown />
+                    </summary>
+                    <p>{t.fieldsHint}</p>
+                    <input
+                      aria-label={t.fields}
+                      dir="auto"
+                      type="text"
+                      value={fieldsInput}
+                      disabled={busy}
+                      onChange={(e) => {
+                        setFieldsInput(e.target.value);
+                        attemptRef.current = '';
+                        startsRef.current = 0;
+                      }}
+                      placeholder={t.labels}
+                    />
+                  </details>
+                  {visionAvailable && (
+                    <label className="cloud">
+                      <input
+                        type="checkbox"
+                        checked={mode === 'vision'}
+                        disabled={busy}
+                        onChange={(e) => setMode(e.target.checked ? 'vision' : 'local')}
+                      />
+                      {t.vision}
+                    </label>
+                  )}
+                  {mode === 'vision' ? (
+                    <p>{t.disclosure}</p>
+                  ) : (
+                    <p>
+                      <LockKeyhole />
+                      {t.local}
+                    </p>
+                  )}
+                  {!busy && (
+                    <button
+                      className="button primary"
+                      data-jtbd-action="convert"
+                      data-tool-primary
+                      disabled={loading || !sourceUrl}
+                      onClick={() => void run()}
+                    >
+                      {mode === 'vision' ? t.vision : t.convert}
+                      <ArrowRight />
+                    </button>
+                  )}
+                </div>
+              )}
+            </div>
+            {visionResult && !visionLocated && (
+              <button className="button" disabled={busy} onClick={locateVision}>
+                {t.locate}
+              </button>
+            )}
+            {busy && (
+              <div className="progress">
+                <span role="status">{status}</span>
+                <progress value={progress} max={100} />
+                <button className="button" onClick={() => stop()}>
+                  {t.cancel}
+                </button>
+              </div>
+            )}
+            {loading && <p role="status">{t.loading}</p>}
+          </>
+        )}
+        {problem && (
+          <div role="alert" className="error">
+            <CircleAlert />
+            {problem}
+          </div>
+        )}
+      </div>
+      {!active && (
+        <div className="samples">
+          <span>{t.try}</span>
+          <div>
+            {samples.slice(0, 3).map((name) => {
+              const Icon = exampleIcons[name];
+              return (
+                <button
+                  key={name}
+                  data-sample={name}
+                  disabled={loading}
+                  onClick={() => void loadSample(name)}
+                >
+                  <Icon />
+                  {t[name]}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
+    </section>
+  );
+}

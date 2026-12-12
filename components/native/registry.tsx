@@ -30,10 +30,11 @@ export type NativeRouteProps = {
   config: SiteConfig;
 };
 
-export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {"/":Home,"/pricing/":Pricing,"/privacy/":Privacy,"/terms/":Terms,"/contact/":Contact};
+export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {"/":Home,"/image-to-excel/":Guide,"/receipt-to-excel/":Guide,"/pdf-to-table/":Guide,"/table-ocr-languages/":Guide,"/pricing/":Pricing,"/privacy/":Privacy,"/terms/":Terms,"/contact/":Contact};
 
 import Home from "./Home";
 import Pricing from "./Pricing";
 import Privacy from "./Privacy";
 import Terms from "./Terms";
 import Contact from "./Contact";
+import Guide from "./Guide";
