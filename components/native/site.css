@@ -867,6 +867,15 @@
   overflow-wrap: normal;
   word-break: normal;
 }
+.review .unreadCrop {
+  display: block;
+  height: auto;
+  max-width: 118px;
+  max-height: 30px;
+  margin: auto;
+  border-radius: 3px;
+  outline: 1px dashed #ad7321;
+}
 .review .review-cell:hover {
   background: #f2f7ff;
 }

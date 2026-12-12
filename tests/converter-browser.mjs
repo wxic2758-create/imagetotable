@@ -66,9 +66,13 @@ const download = async (sel) => {
 };
 const clipboard = () => page.evaluate(() => navigator.clipboard.readText());
 try {
+  await page.addInitScript(() => {
+    if (location.protocol.startsWith('http')) localStorage.setItem('itt-ocr', 'fra');
+  });
   await page.goto(root);
   await page.waitForFunction(() => window.__shipsiteEvents?.length > 0);
-  assert.equal(await page.locator('.quickLang option').count(), 33);
+  assert.equal(await page.locator('.quickLang option').count(), 34);
+  assert.equal(await loc('.quickLang select').inputValue(), 'auto');
   await shot('home', true);
   audit.push(...(await a11y('home')));
   for (const w of [320, 375, 390, 768, 1024, 1366]) {
@@ -127,6 +131,28 @@ try {
   await click('.continue');
   await page.waitForFunction(() => document.querySelector('[data-cell="D5"]')?.textContent === '1750');
   assert.equal(await cell('A1').textContent(), 'Region');
+  await click('.fileBar .iconButton');
+  // These are uploaded files, with no built-in sample language hint.
+  const sideways = await sharp('public/samples/cities.png').rotate(90).png().toBuffer();
+  const tilted = await sharp('public/samples/inventory.png')
+    .rotate(3, { background: '#fff' })
+    .png()
+    .toBuffer();
+  await loc('input[type=file]').setInputFiles([
+    { name: 'one.png', mimeType: 'image/png', buffer: sideways },
+    { name: 'two.png', mimeType: 'image/png', buffer: tilted },
+  ]);
+  assert.equal(await loc('.settings select').inputValue(), 'auto');
+  await click('[data-tool-primary]');
+  await output();
+  assert.equal(await cell('A3').textContent(), '上海');
+  assert.equal(await loc('.source img').evaluate((img) => img.naturalWidth > img.naturalHeight), true);
+  await click('.exports button');
+  await click('.continue');
+  await page.waitForFunction(() => document.querySelector('[data-cell="A2"]')?.textContent === '0042');
+  assert.equal(await cell('C3').textContent(), '08');
+  assert.equal(await cell('D3').textContent(), '');
+  assert.equal(await page.locator('[data-cell]').count(), 16);
   await click('.fileBar .iconButton');
   await loc('.quickLang select').selectOption('chi_sim');
   await loc('input[type=file]').setInputFiles('public/samples/cities.png');

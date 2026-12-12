@@ -159,7 +159,7 @@
     {
       "path": "/image-to-excel/",
       "title": "Image to Excel with leading zeros | Imagetotable",
-      "description": "Choose a screenshot, select the document language and convert it. Check codes against the image, then download XLSX to keep each cell as text.",
+      "description": "Choose a screenshot and convert it with Auto-detect. Check codes against the image, then download XLSX to keep each cell as text.",
       "contentKey": "image-to-excel",
       "index": true,
       "canonical": "/image-to-excel/",

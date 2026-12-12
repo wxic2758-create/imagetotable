@@ -22,7 +22,7 @@
     {
       "id": "sample",
       "title": "From a Chinese price list to Excel",
-      "body": "Choose Simplified Chinese for this printed table. The first column lists cities and the second lists prices. The converter keeps the original script. It does not translate the values.",
+      "body": "Auto-detect can identify Chinese characters in this printed table. The first column lists cities and the second lists prices. The converter keeps the original script. It does not translate the values.",
       "image": {
         "src": "/samples/cities.png",
         "alt": "Chinese price list showing Beijing at 120 and Shanghai at 350"
@@ -61,7 +61,7 @@
     {
       "id": "method",
       "title": "Reading a multilingual document",
-      "body": "For a scanned invoice, choose the main printed language. If the invoice includes English labels, select Also read English text. English is included automatically with Hindi and Hebrew. Only the required language files load on your device.",
+      "body": "Auto-detect checks the writing system and orientation on each scan. If languages share a script, the converter uses your browser language as a hint. You can override it with the main printed language. If the invoice includes English labels, select Also read English text. English is included automatically with Hindi and Hebrew. Only the required language files load on your device.",
       "items": [
         {
           "title": "Check the script",
@@ -81,7 +81,7 @@
   "faq": [
     {
       "question": "Does a PDF need OCR?",
-      "answer": "Only when a reliable text layer is unavailable. For scans and mixed pages, choose the language of the printed text."
+      "answer": "Only when a reliable text layer is unavailable. Scans use Auto-detect by default."
     },
     {
       "question": "Does OCR work equally well on every document?",

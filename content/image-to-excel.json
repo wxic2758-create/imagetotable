@@ -1,8 +1,8 @@
 {
   "title": "Image to Excel with leading zeros | Imagetotable",
-  "description": "Choose a screenshot, select the document language and convert it. Check codes against the image, then download XLSX to keep each cell as text.",
+  "description": "Choose a screenshot and convert it with Auto-detect. Check codes against the image, then download XLSX to keep each cell as text.",
   "h1": "How to convert a screenshot to Excel without losing leading zeros",
-  "heroText": "Choose a screenshot, select the document language and convert it. Check codes against the image, then download XLSX to keep each cell as text.",
+  "heroText": "Choose a screenshot and convert it with Auto-detect. Check codes against the image, then download XLSX to keep each cell as text.",
   "ctas": [
     {
       "label": "Try the sample",
@@ -99,7 +99,7 @@
     "datePublished": "2026-12-11",
     "dateModified": "2026-12-11",
     "url": "https://site.example/image-to-excel/",
-    "description": "Choose a screenshot, select the document language and convert it. Check codes against the image, then download XLSX to keep each cell as text.",
+    "description": "Choose a screenshot and convert it with Auto-detect. Check codes against the image, then download XLSX to keep each cell as text.",
     "inLanguage": "en"
   }
 }

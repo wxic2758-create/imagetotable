@@ -23,11 +23,13 @@ function SourceDetail({
   cell,
   id,
   title,
+  inline = false,
 }: {
   image: HTMLImageElement | null;
   cell: ReviewCell;
   id: string;
   title: string;
+  inline?: boolean;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   useEffect(() => {
@@ -57,6 +59,7 @@ function SourceDetail({
     );
   }, [cell, image]);
   if (!image || !cell.w || !cell.h) return null;
+  if (inline) return <canvas className="unreadCrop" ref={canvas} aria-label={title} title={title} />;
   return (
     <div className="detail">
       <span>
@@ -248,7 +251,7 @@ export default function Review({
                       data-verified={verified.includes(id) || undefined}
                       tabIndex={editing || disabled || id !== current ? -1 : 0}
                       dir="auto"
-                      aria-label={`${id} ${cell.text} ${badge ? t[badge] : ''} ${t.edit}`}
+                      aria-label={`${id} ${cell.text} ${badge ? (cell.weak && !cell.text ? t.unread : t[badge]) : ''} ${t.edit}`}
                       onFocus={() => setFocus([r, c])}
                       onKeyDown={(e) => key(e, r, c)}
                       onClick={() => {
@@ -279,6 +282,8 @@ export default function Review({
                           }}
                           onBlur={(e) => finish([r, c], e.target.value)}
                         />
+                      ) : cell.weak && !cell.text && badge && image ? (
+                        <SourceDetail image={image} cell={cell} id={id} inline title={t.unread} />
                       ) : (
                         cell.text
                       )}
@@ -294,7 +299,13 @@ export default function Review({
       <div className="checkRow">
         <span>
           <bdi>{current}</bdi> ·{' '}
-          {status ? t[status] : verified.length && !checks.length ? t.matched : t.check}
+          {status
+            ? status === 'blank' && grid[focus[0]][focus[1]].weak
+              ? t.unread
+              : t[status]
+            : verified.length && !checks.length
+              ? t.matched
+              : t.check}
         </span>
         <div className="actions">
           {status && (

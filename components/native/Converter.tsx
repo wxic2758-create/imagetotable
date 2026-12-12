@@ -13,6 +13,7 @@ import {
   Infinity as Unlimited,
   LockKeyhole,
   ReceiptText,
+  RotateCw,
   Settings2,
   ShieldCheck,
   Upload,
@@ -30,6 +31,9 @@ import type { UiStrings, Locale } from '../../lib/ui-strings';
 import { coordinate, flag, samples, type Sample } from '../../lib/table-tools';
 import { modelConfig, modelFor } from '../../lib/ocr-language';
 import languages from '../../lib/languages.json';
+import { chooseModel, turn } from '../../lib/ocr-auto';
+import { detectDocument, readPhoto } from '../../lib/local-ocr';
+import { photoGrid } from '../../lib/photo-grid';
 import Review from './Review';
 
 const types = ['image/png', 'image/jpeg', 'image/webp', 'application/pdf'];
@@ -62,7 +66,10 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
   const [zoom, setZoom] = useState(false);
   const [autoRun, setAutoRun] = useState(false);
   const [dirty, setDirty] = useState(false);
-  const [ocr, setOcr] = useState(languages[language][1]);
+  const [ocr, setOcr] = useState('auto');
+  const [summary, setSummary] = useState('');
+  const detection = useRef<{ script: string | null; degrees: number } | null>(null);
+  const manualRotation = useRef(false);
   const [mixed, setMixed] = useState(false);
   const [queue, setQueue] = useState<File[]>([]);
   const [fileIndex, setFileIndex] = useState(0);
@@ -99,8 +106,8 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
 
   useEffect(() => {
     try {
-      const saved = localStorage.getItem('itt-ocr');
-      if (saved && models.has(saved)) setOcr((preferredOcr.current = saved));
+      const saved = localStorage.getItem('itt-ocr-v2');
+      if (saved && (saved === 'auto' || models.has(saved))) setOcr((preferredOcr.current = saved));
       setMixed((preferredMixed.current = localStorage.getItem('itt-mixed') === 'yes'));
     } catch {
       /* visitor disabled browser storage */
@@ -212,6 +219,9 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
     objectUrlRef.current = null;
     setSourceUrl('');
     pdfWordsRef.current = undefined;
+    setSummary('');
+    manualRotation.current = false;
+    detection.current = null;
     localEvidenceRef.current = null;
     setVisionResult(false);
     setVisionLocated(false);
@@ -357,7 +367,39 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
     };
   }
 
-  async function readLocal(raster: Raster, source: string, id: number) {
+  function autoModel(script: string | null) {
+    const locale = navigator.language.toLowerCase();
+    const hint =
+      Object.entries(languages).find(([key]) => key.toLowerCase() === locale) ??
+      Object.entries(languages).find(([key]) => key.split('-')[0] === locale.split('-')[0]);
+    return chooseModel(script, hint?.[1][1] ?? languages[language][1]);
+  }
+
+  async function rotatePage() {
+    if (!imageRef.current || busy || !canReplace()) return;
+    const id = ++runToken.current;
+    try {
+      const { canvas } = await sourceCanvas(imageRef.current);
+      if (id !== runToken.current) return;
+      const rotated = turn(canvas, 90);
+      manualRotation.current = true;
+      detection.current = null;
+      localEvidenceRef.current = null;
+      setSourceUrl(rotated.canvas.toDataURL());
+      setSummary('');
+      setZoom(false);
+      openSettings(false);
+    } catch {
+      if (id === runToken.current) setProblem(t.errorImage);
+    }
+  }
+
+  async function readLocal(
+    raster: Raster,
+    source: string,
+    id: number,
+    model = ocr === 'auto' ? autoModel(detection.current?.script ?? null) : ocr,
+  ) {
     const cache = localEvidenceRef.current;
     if (cache?.source === source) return cache;
     const columns = detectTableColumns(raster.pixels, raster.width, raster.height);
@@ -386,7 +428,7 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
           reject(error);
         };
         createWorker(
-          modelFor(ocr, mixed),
+          modelFor(model, ocr === 'auto' ? ['chi_sim', 'chi_tra', 'jpn', 'kor'].includes(model) : mixed),
           1,
           {
             errorHandler: fail,
@@ -405,7 +447,7 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
               }
             },
           },
-          modelConfig(ocr),
+          modelConfig(model),
         ).then((w) => {
           clearTimeout(timer);
           if (expired) void w.terminate();
@@ -481,12 +523,13 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
       retry: startsRef.current++ > 0,
     });
     setGrid([]);
+    setSummary('');
     setVisionResult(false);
     setVisionLocated(false);
     setBusy(true);
     setProgress(2);
     try {
-      const { canvas, raster } = await sourceCanvas(imageRef.current);
+      let { canvas, raster } = await sourceCanvas(imageRef.current);
       if (id !== runToken.current) return;
       const fields = parseRequestedFields(fieldsInput);
       let result: ReviewCell[][];
@@ -514,11 +557,88 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
         setVisionLocated(Boolean(local.length));
         setStatus('');
       } else {
-        const evidence = await readLocal(raster, sourceUrl, id);
-        if (id !== runToken.current) return;
-        setStatus(t.refining);
-        if (!evidence.words.length) throw new Error(t.errorOcr);
-        result = evidenceGrid(evidence, fields);
+        let source = sourceUrl;
+        const controller = new AbortController();
+        abortRef.current = controller;
+        const native = !!pdfWordsRef.current?.length;
+        if (!native && !sample && !detection.current) {
+          setStatus(t.detecting);
+          const detected = await detectDocument(canvas, controller.signal).catch(() => ({
+            script: null,
+            degrees: 0,
+          }));
+          if (id !== runToken.current) return;
+          if (manualRotation.current) detected.degrees = 0;
+          if (detected.degrees) {
+            const rotated = turn(canvas, detected.degrees);
+            raster = rotated.raster;
+            source = rotated.canvas.toDataURL();
+            setSourceUrl(source);
+            localEvidenceRef.current = null;
+          }
+          detection.current = detected;
+          setProgress(12);
+        }
+        const script = detection.current?.script ?? null;
+        const model = ocr === 'auto' ? autoModel(script) : ocr;
+        const notes: string[] = [];
+        if (detection.current?.degrees)
+          notes.push(
+            t.rotated +
+              ' ' +
+              (detection.current.degrees === 270 ? '90° left' : detection.current.degrees + '°'),
+          );
+        const autoHan = ocr === 'auto' && ['Han', 'Japanese', 'Chinese'].includes(script ?? '');
+        if (!native && !sample && ocr === 'auto')
+          notes.push(
+            t.auto +
+              ' · ' +
+              (autoHan ? t.han : (choices.find((c) => c.code === model)?.english ?? models.get(model))),
+          );
+        const supported = ['eng', 'chi_sim', 'chi_tra', 'jpn'].includes(model);
+        const eligible = !native && !sample && !fields.length && supported;
+        const aligned =
+          eligible && !!detectTableColumns(raster.pixels, raster.width, raster.height)?.rowBoundaries;
+        // Han alone does not distinguish Japanese from either form of Chinese.
+        // On ruled images the multilingual cell model can read all three.
+        const photo = eligible && (!aligned || autoHan) ? photoGrid(raster) : null;
+        result = [];
+        if (photo) {
+          setStatus(t.readingCells);
+          setProgress(16);
+          try {
+            result = await readPhoto(raster, photo.boxes, controller.signal, (p) =>
+              setProgress(16 + Math.round(80 * p)),
+            );
+          } catch (error) {
+            // Standard grids can still use the language model on browsers
+            // without WebAssembly SIMD or if an asset failed to download.
+            if (!aligned) throw error;
+          }
+          if (id !== runToken.current) return;
+          if (result.some((row) => row.some((cell) => cell.weak))) notes.push(t.photoCheck);
+        }
+        if (!result.length) {
+          const evidence = await readLocal(raster, source, id, model);
+          if (id !== runToken.current) return;
+          setStatus(t.refining);
+          if (!evidence.words.length) throw new Error(t.errorOcr);
+          result = evidenceGrid(evidence, fields);
+        }
+        if (!fields.length) {
+          const cells = result.flat();
+          const used = cells.filter((c) => c.text.trim());
+          if (
+            !used.length ||
+            (!photo &&
+              !native &&
+              cells.length > 40 &&
+              used.length < cells.length * 0.2 &&
+              used.filter((c) => c.weak || c.text.length <= 1).length > used.length * 0.6)
+          )
+            throw new Error(t.errorOcr);
+        }
+        setSummary(notes.join(' · '));
         setStatus('');
       }
       if (!result.length) throw new Error(t.errorOcr);
@@ -540,7 +660,7 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
         preferredOcr.current = ocr;
         preferredMixed.current = mixed;
         try {
-          localStorage.setItem('itt-ocr', ocr);
+          localStorage.setItem('itt-ocr-v2', ocr);
           localStorage.setItem('itt-mixed', mixed ? 'yes' : 'no');
         } catch {
           /* optional */
@@ -620,6 +740,7 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
         localEvidenceRef.current = null;
       }}
     >
+      <option value="auto">{t.auto}</option>
       {choices.map(({ code, name }) => (
         <option key={code} value={code}>
           {name}
@@ -627,8 +748,9 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
       ))}
     </select>
   );
-  function openSettings() {
-    if (!canReplace()) return;
+  function openSettings(confirm = true) {
+    if (confirm && !canReplace()) return;
+    setSummary('');
     setGrid([]);
     setDirty(false);
     setProblem('');
@@ -824,7 +946,7 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
                 </button>
               )}
               {reviewing && (
-                <button className="button" disabled={busy} onClick={openSettings}>
+                <button className="button" disabled={busy} onClick={() => openSettings()}>
                   <Settings2 />
                   {t.settings}
                 </button>
@@ -837,6 +959,11 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
                 <X />
               </button>
             </div>
+            {summary && reviewing && (
+              <div role="status" className="sampleNote">
+                {summary}
+              </div>
+            )}
             <div className="work">
               <div className="preview">
                 <div className="paneTitle">
@@ -844,14 +971,28 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
                     <ImageIcon />
                     {t.source}
                   </h2>
-                  <button
-                    className="iconButton"
-                    aria-label={t.zoom}
-                    aria-pressed={zoom}
-                    onClick={() => setZoom(!zoom)}
-                  >
-                    {zoom ? <ZoomOut /> : <ZoomIn />}
-                  </button>
+                  <div>
+                    {!pdfWordsRef.current?.length && (
+                      <button
+                        type="button"
+                        className="iconButton"
+                        disabled={busy || loading}
+                        title={t.rotate}
+                        aria-label={t.rotate}
+                        onClick={() => void rotatePage()}
+                      >
+                        <RotateCw />
+                      </button>
+                    )}
+                    <button
+                      className="iconButton"
+                      aria-label={t.zoom}
+                      aria-pressed={zoom}
+                      onClick={() => setZoom(!zoom)}
+                    >
+                      {zoom ? <ZoomOut /> : <ZoomIn />}
+                    </button>
+                  </div>
                 </div>
                 <div className="sourcePane" ref={sourcePane} dir="ltr">
                   <div
@@ -906,7 +1047,9 @@ export default function Converter({ language, t }: { language: Locale; t: UiStri
                         {t.ocr}
                         {languageSelect}
                       </label>
-                      {ocr !== 'eng' &&
+                      {ocr === 'auto' && !pdfWordsRef.current?.length && <p>{t.autoHint}</p>}
+                      {ocr !== 'auto' &&
+                        ocr !== 'eng' &&
                         (['heb', 'hin'].includes(ocr) ? (
                           <p>{t.include}</p>
                         ) : (
