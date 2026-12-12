@@ -199,6 +199,17 @@
       "navLabel": "Table OCR in 33 languages",
       "routeArchetype": "article_guide",
       "lastModified": "2026-12-11"
+    },
+    {
+      "path": "/image-to-pdf/",
+      "title": "Image to PDF – Combine JPG, PNG & WebP Free | Imagetotable",
+      "description": "Convert one image or combine multiple JPG, PNG and WebP files into one PDF. Reorder and rotate pages, choose A4 or Letter, and download without uploading.",
+      "contentKey": "image-to-pdf",
+      "index": true,
+      "canonical": "/image-to-pdf/",
+      "navLabel": "Image to PDF",
+      "routeArchetype": "tool",
+      "lastModified": "2026-12-11"
     }
   ],
   "nav": [
@@ -665,6 +676,10 @@
         {
           "label": "Image to Table",
           "href": "/"
+        },
+        {
+          "label": "Image to PDF",
+          "href": "/image-to-pdf/"
         },
         {
           "label": "Pricing",

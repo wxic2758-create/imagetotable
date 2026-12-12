@@ -171,6 +171,7 @@ try {
   await output();
   assert.equal(await cell('D2').textContent(), '$63.00');
   for (const route of [
+    'image-to-pdf',
     'image-to-excel',
     'receipt-to-excel',
     'pdf-to-table',

@@ -20,11 +20,13 @@ export default function Header({
   home,
   languages,
   isHome,
+  isPdf,
 }: {
   t: UiStrings;
   home: string;
   languages: LocaleSwitchLink[];
   isHome: boolean;
+  isPdf: boolean;
 }) {
   const [panel, setPanel] = useState('');
   const root = useRef<HTMLElement>(null);
@@ -64,9 +66,12 @@ export default function Header({
           <a href={home + '#converter'} aria-current={isHome ? 'page' : undefined}>
             {t.converter}
           </a>
-          <a href={home + '#how'}>{t.how}</a>
+          <a href="/image-to-pdf/" aria-current={isPdf ? 'page' : undefined}>
+            Image to PDF
+          </a>
+          <a href={isPdf ? '#how' : home + '#how'}>{t.how}</a>
           <a href="/table-ocr-languages/">{t.languages}</a>
-          <a href={home + '#faq'}>{t.faq}</a>
+          <a href={isPdf ? '#faq' : home + '#faq'}>{t.faq}</a>
           <a href="/pricing/">{t.pricing}</a>
         </nav>
         <div className="navActions">
@@ -98,7 +103,7 @@ export default function Header({
               ))}
             </div>
           )}
-          <Share t={t} home={home} />
+          <Share t={t} home={home} pdf={isPdf} />
           <button
             className="iconButton toggleMenu"
             aria-expanded={panel === 'menu'}

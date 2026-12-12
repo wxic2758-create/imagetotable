@@ -35,6 +35,9 @@ export default function Home({ content: c, config }: NativeRouteProps) {
             <a href="/receipt-to-excel/">
               Receipt to Excel <ArrowUpRight />
             </a>
+            <a href="/image-to-pdf/">
+              Image to PDF <ArrowUpRight />
+            </a>
             <a href="/pdf-to-table/">
               PDF to table <ArrowUpRight />
             </a>

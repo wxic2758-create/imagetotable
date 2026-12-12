@@ -70,11 +70,13 @@ export function Layout({
   children,
   language = 'en',
   isHome = false,
+  isPdf = false,
 }: {
   c: PageContent;
   children: ReactNode;
   language?: string;
   isHome?: boolean;
+  isPdf?: boolean;
 }) {
   const t = uiStringsFor(language);
   const home = language === 'en' ? '/' : '/' + language + '/';
@@ -83,9 +85,9 @@ export function Layout({
       <a className="skip" href="#main">
         {t.skip}
       </a>
-      <Header t={t} home={home} isHome={isHome} languages={languageSwitcherLinks(home)} />
-      <main id="main" className={isHome ? 'home' : 'document'}>
-        {!isHome && (
+      <Header t={t} home={home} isHome={isHome} isPdf={isPdf} languages={languageSwitcherLinks(home)} />
+      <main id="main" className={isHome || isPdf ? 'home' : 'document'}>
+        {!isHome && !isPdf && (
           <>
             <h1>{c.h1}</h1>
             <p className="lede">{c.heroText}</p>
@@ -112,6 +114,7 @@ export function Layout({
       <footer>
         <Brand home={home} />
         <nav>
+          <a href="/image-to-pdf/">Image to PDF</a>
           <a href="/pricing/">{t.pricing}</a>
           <a href="/privacy/">{t.privacy}</a>
           <a href="/terms/">{t.terms}</a>

@@ -11,11 +11,13 @@ export default function Share({
   home,
   count,
   sample = 'inventory',
+  pdf = false,
 }: {
   t: UiStrings;
   home: string;
   count?: number;
   sample?: Sample;
+  pdf?: boolean;
 }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [link, setLink] = useState('');
@@ -24,9 +26,9 @@ export default function Share({
 
   function open() {
     // Start from a known public route. Never inherit query strings or document data.
-    const url = new URL(home, location.origin);
-    url.searchParams.set('utm_source', 'shared_sample');
-    url.hash = 'sample-' + (samples.includes(sample) ? sample : 'inventory');
+    const url = new URL(pdf ? '/image-to-pdf/' : home, location.origin);
+    url.searchParams.set('utm_source', pdf ? 'shared_tool' : 'shared_sample');
+    if (!pdf) url.hash = 'sample-' + (samples.includes(sample) ? sample : 'inventory');
     setLink(url.href);
     setNative(!!navigator.share);
     setNotice('');
@@ -41,7 +43,9 @@ export default function Share({
           title: 'Imagetotable',
           text:
             count === undefined
-              ? t.intro
+              ? pdf
+                ? 'Combine images into a PDF in your browser.'
+                : t.intro
               : 'I extracted ' + count + ' cells without retyping the table. Try this public sample.',
           url: link,
         });
@@ -118,20 +122,24 @@ export default function Share({
             <X />
           </button>
           <img src="/brand/folder.svg" width="150" height="88" alt="" />
-          <h2>{t.invite}</h2>
+          <h2>{pdf ? 'Share Image to PDF' : t.invite}</h2>
           {count !== undefined && (
             <div className="score">
               <strong>{count.toLocaleString(documentLocale(home))}</strong> {t.count}
             </div>
           )}
-          <p>{t.private}</p>
-          <div className="sharePreview">
-            <img alt="" src={sample === 'sales' ? '/brand/folder.svg' : '/samples/' + sample + '.png'} />
-            <div>
-              <strong>{t[sample]}</strong>
-              <small>Anyone with the link can try this sample.</small>
+          <p>
+            {pdf ? 'This link opens an empty converter. Your images and PDF stay on your device.' : t.private}
+          </p>
+          {!pdf && (
+            <div className="sharePreview">
+              <img alt="" src={sample === 'sales' ? '/brand/folder.svg' : '/samples/' + sample + '.png'} />
+              <div>
+                <strong>{t[sample]}</strong>
+                <small>Anyone with the link can try this sample.</small>
+              </div>
             </div>
-          </div>
+          )}
           <input aria-label={t.link} readOnly value={link} onFocus={(e) => e.target.select()} dir="ltr" />
           <div className="actions">
             <button className="button primary" onClick={() => void send('copy')}>

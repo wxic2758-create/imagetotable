@@ -19,7 +19,12 @@ export default function Guide({ content, route }: NativeRouteProps) {
       ))}
       <nav className="related" aria-label="More guides">
         {siteConfig.routes
-          .filter((item) => item.index && item.routeArchetype === 'article_guide' && item.path !== route.path)
+          .filter(
+            (item) =>
+              item.index &&
+              ['article_guide', 'tool'].includes(item.routeArchetype ?? '') &&
+              item.path !== route.path,
+          )
           .map((item) => (
             <a key={item.path} href={item.path}>
               {item.navLabel}

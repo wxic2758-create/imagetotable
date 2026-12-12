@@ -1,0 +1,102 @@
+{
+  "title": "Image to PDF – Combine JPG, PNG & WebP Free | Imagetotable",
+  "description": "Convert one image or combine multiple JPG, PNG and WebP files into one PDF. Reorder and rotate pages, choose A4 or Letter, and download without uploading.",
+  "h1": "Image to PDF",
+  "heroText": "Turn photos and screenshots into one PDF. One image per page, in the order you choose.",
+  "ctas": [
+    {
+      "label": "Image to Table",
+      "href": "/#converter"
+    },
+    {
+      "label": "PDF to Table",
+      "href": "/pdf-to-table/"
+    },
+    {
+      "label": "Image to Excel",
+      "href": "/image-to-excel/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "how",
+      "title": "How to convert images to PDF",
+      "body": "",
+      "steps": [
+        {
+          "title": "Choose your images",
+          "body": "Drop in JPG, PNG or WebP files, or paste a screenshot. Mix formats in a single document."
+        },
+        {
+          "title": "Arrange the pages",
+          "body": "Drag pages or use the arrows to change their order. Rotate sideways photos and check how each page will fit."
+        },
+        {
+          "title": "Download one PDF",
+          "body": "Use the original proportions for screenshots or choose A4 or US Letter for printing. Select Download PDF to save the file."
+        }
+      ]
+    },
+    {
+      "id": "print",
+      "title": "Which page size should I use?",
+      "body": "",
+      "items": [
+        {
+          "title": "Fit to image",
+          "body": "Each page follows its image’s shape. Choose no margin for full-width screenshots, wide tables and long receipts."
+        },
+        {
+          "title": "A4",
+          "body": "Use 210 × 297 mm pages for printed forms and reports. Choose a margin to keep text away from the edges."
+        },
+        {
+          "title": "US Letter",
+          "body": "Choose 8.5 × 11 in for US office printers. Auto orientation turns the paper sideways for landscape images."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "How do I combine multiple images into one PDF?",
+      "answer": "Choose several images at once or use Add images to build your document. The numbered previews show the final page order. Download PDF creates one file with a separate page for each image."
+    },
+    {
+      "question": "Are my photos uploaded to a server?",
+      "answer": "Conversion runs in your browser. Your images and PDF stay on your device. Download your PDF before closing or refreshing the tab."
+    },
+    {
+      "question": "Can I convert JPG to PDF on my phone for free?",
+      "answer": "Yes. Select JPG, PNG or WebP images from your phone, arrange them with the arrow buttons, then download the PDF. No account or watermark is required."
+    },
+    {
+      "question": "Will the PDF crop my images or reduce their quality?",
+      "answer": "The entire image fits on the page. Transparent areas become white. High quality keeps up to 3,200 pixels on the long edge. Smaller file uses JPEG compression and keeps up to 1,600 pixels."
+    },
+    {
+      "question": "Can I search or edit the text in the PDF?",
+      "answer": "The PDF contains pictures of your pages. For editable rows and columns, use [Image to Table](/#converter) on the original image or [PDF to Table](/pdf-to-table/) on an existing PDF."
+    }
+  ],
+  "schema": {
+    "@type": "WebApplication",
+    "name": "Image to PDF",
+    "url": "https://site.example/image-to-pdf/",
+    "applicationCategory": "UtilitiesApplication",
+    "operatingSystem": "Any",
+    "inLanguage": "en",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "featureList": [
+      "Combine JPG, PNG and WebP images into a PDF",
+      "Reorder and rotate pages",
+      "Resize to A4 or US Letter",
+      "Convert locally in the browser"
+    ]
+  }
+}

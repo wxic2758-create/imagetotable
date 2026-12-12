@@ -1,0 +1,289 @@
+.pdfTool .intro p {
+  max-width: 660px;
+  text-wrap: balance;
+}
+.pdfTool .drop {
+  padding-block: 30px 34px;
+}
+.pdfMark {
+  position: relative;
+  width: 172px;
+  height: 118px;
+  margin: 0 auto 12px;
+}
+.pdfMark span {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 86px;
+  height: 98px;
+  border-radius: 15px;
+  box-shadow: 0 10px 16px -8px #15379155;
+  transition: transform 0.25s;
+  transform: rotate(-13deg);
+  left: 18px;
+  top: 8px;
+  background: linear-gradient(140deg, #93c6ff, #2054e3);
+  color: white;
+  border: 2px solid #b1d6ff;
+}
+.pdfMark span + span {
+  left: 73px;
+  top: 3px;
+  transform: rotate(11deg);
+  background: linear-gradient(#fff, #e5ecff);
+  border-color: white;
+  color: #3860d9;
+}
+.pdfMark b {
+  position: absolute;
+  bottom: 12px;
+  right: 7px;
+  background: #d93449;
+  color: white;
+  padding: 2px 10px;
+  border-radius: 6px;
+  font-weight: 780;
+  font-size: 14px;
+  letter-spacing: 0.02em;
+}
+.pdfMark svg.lucide {
+  height: 52px;
+  width: 52px;
+  stroke-width: 1.6;
+}
+.pdfMark span + span svg.lucide {
+  margin-top: -9px;
+}
+.drop:hover .pdfMark span:first-child {
+  transform: rotate(-18deg) translate(-4px, -4px);
+}
+.drop:hover .pdfMark span + span {
+  transform: rotate(15deg) translate(4px, -4px);
+}
+.pdfBar,
+.pdfControls,
+.pdfName,
+.pdfDone {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.pdfBar {
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 15px;
+}
+.pdfBar h2 {
+  font-size: 21px;
+  margin-right: auto;
+}
+.pdfWork {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 264px;
+  gap: 24px;
+  align-items: start;
+  padding-top: 20px;
+}
+.pdfTool.active .toolCard {
+  padding-bottom: 0;
+}
+.pdfPages {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(195px, 100%), 1fr));
+  gap: 14px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.pdfPages li {
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  cursor: grab;
+  min-width: 0;
+  background: white;
+  overflow: hidden;
+}
+.pdfPages .moving {
+  opacity: 0.6;
+}
+.pdfCanvas {
+  height: 178px;
+  grid-template-columns: minmax(0, 1fr);
+  background: #f1f5fc;
+  display: grid;
+  place-items: center;
+  padding: 12px;
+}
+.pdfPaper {
+  position: relative;
+  max-width: 100%;
+  background: white;
+  box-shadow: 0 2px 7px #1b36652b;
+}
+.pdfPaper img {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  max-width: none;
+  max-height: none;
+}
+.pdfName {
+  padding: 10px 12px 5px;
+  font-size: 13px;
+  color: #384966;
+}
+.pdfName b {
+  background: #e8efff;
+  color: #184ccb;
+  min-width: 22px;
+  line-height: 22px;
+  text-align: center;
+  border-radius: 6px;
+}
+.pdfName bdi {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.pdfControls {
+  justify-content: space-around;
+  gap: 0;
+  padding: 2px 6px 7px;
+}
+.pdfControls .iconButton {
+  border: 0;
+}
+.pdfOptions {
+  display: grid;
+  gap: 14px;
+  background: #f7faff;
+  border-radius: 15px;
+  border: 1px solid #e0e9fd;
+  padding: 18px;
+  position: sticky;
+  top: 16px;
+}
+.pdfOptions label {
+  font-weight: 580;
+  font-size: 14px;
+  min-width: 0;
+}
+.pdfOptions select {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 450;
+  font-size: 15px;
+}
+.pdfOptions .primary {
+  font-size: 16px;
+  min-height: 50px;
+  margin-top: 5px;
+}
+.pdfDone {
+  justify-content: center;
+  font-size: 13px;
+  color: #006a50;
+  font-weight: 600;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.pdfDone a {
+  text-decoration: underline;
+  color: #1848cc;
+}
+.pdfInfo {
+  width: min(1060px, 91vw);
+  margin: auto;
+  text-align: center;
+}
+.pdfInfo .steps {
+  margin: 32px 0;
+}
+.pdfInfo#print {
+  padding: 0 0 44px;
+}
+@media (min-width: 1061px) and (max-width: 1180px) {
+  .navBar .links {
+    gap: 17px;
+  }
+}
+@media (min-width: 761px) {
+  .pdfPages:not(:has(li:nth-child(4))) .pdfCanvas {
+    height: 280px;
+    --paper: 248px;
+  }
+}
+@media (max-width: 760px) {
+  .pdfWork {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+  .pdfPages {
+    display: flex;
+    gap: 10px;
+    overflow-x: auto;
+    padding-bottom: 5px;
+    scroll-snap-type: x proximity;
+  }
+  .pdfPages li {
+    flex: 0 0 min(73%, 184px);
+    scroll-snap-align: start;
+  }
+  .pdfPages li:only-child {
+    flex-basis: 100%;
+  }
+  .pdfCanvas {
+    height: 148px;
+    --paper: 122px;
+  }
+  .pdfTool .paste .pdfKeys {
+    display: none;
+  }
+  .pdfControls {
+    padding-inline: 2px;
+  }
+  .pdfControls .iconButton {
+    width: 24%;
+    height: 40px;
+  }
+  .pdfBar {
+    gap: 5px;
+  }
+  .pdfBar h2 {
+    font-size: 17px;
+  }
+  .pdfBar .button {
+    padding: 7px 10px;
+    gap: 5px;
+  }
+  .pdfOptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    position: static;
+    gap: 10px;
+    padding: 12px;
+  }
+  .pdfOptions select {
+    padding-inline: 5px;
+    font-size: 16px;
+  }
+  .pdfOptions .primary,
+  .pdfDone,
+  .pdfOptions label:nth-last-of-type(1):nth-of-type(odd) {
+    grid-column: 1/-1;
+  }
+  .pdfTool .paste {
+    text-wrap: balance;
+  }
+  .pdfTool .drop {
+    padding-block: 19px 27px;
+  }
+  .pdfInfo .steps {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pdfMark span {
+    transition: none;
+  }
+}
